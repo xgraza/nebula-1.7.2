@@ -13,7 +13,9 @@ import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.player.FreecamModule;
 import ez.nebula.client.util.io.NetworkUtil;
+import ez.nebula.client.util.minecraft.player.ChatUtil;
 import ez.nebula.client.util.minecraft.player.EntityUtil;
+import ez.nebula.client.util.render.ColorUtil;
 import ez.nebula.client.util.render.font.Fonts;
 import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.world.Render3D;
@@ -23,6 +25,7 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
@@ -84,6 +87,9 @@ public final class NametagsModule extends Module
     private final Setting<Boolean> namedMobsSetting = builder("Named Mobs", true)
             .setDescription("If to show a mobs custom name tag if it has one")
             .build();
+    private final Setting<Boolean> creeperDisplaySetting = builder("Creeper Display", true)
+            .setDescription("If to show a progress meter above a creepers head before it explodes")
+            .build();
 
     private final Frustrum frustrum = new Frustrum();
 
@@ -116,7 +122,10 @@ public final class NametagsModule extends Module
                     || entity instanceof EntityItem
                     || (namedMobsSetting.getValue()
                         && entity instanceof EntityLiving
-                        && ((EntityLiving) entity).hasCustomNameTag())))
+                        && ((EntityLiving) entity).hasCustomNameTag())
+                    || (creeperDisplaySetting.getValue()
+                        && entity instanceof EntityCreeper
+                        && ((EntityCreeper) entity).timeSinceIgnited > 0)))
             {
                 continue;
             }
@@ -144,6 +153,33 @@ public final class NametagsModule extends Module
                 y += entity.height - 0.2;
             }
             final double z = entity.prevPosZ + (entity.posZ - entity.prevPosZ) * event.getPartialTicks();
+
+            if (entity instanceof EntityCreeper && creeperDisplaySetting.getValue())
+            {
+                final EntityCreeper creeper = (EntityCreeper) entity;
+                Render3D.billboard(x, y + 0.5, z, sizeSetting.getValue(), () ->
+                {
+                    double width = 35;
+                    double height = 4;
+
+                    double rectX = -width;
+                    double rectY = -height;
+                    double rectHeight = height;
+                    double rectWidth = width * 2;
+
+                    Render2D.rectangle(-width, -height, (width * 2), height, 0xCC000000);
+
+                    rectWidth -= 2;
+                    rectHeight -= 2;
+
+                    double percent = (double) creeper.timeSinceIgnited / creeper.fuseTime;
+
+                    Render2D.rectangle(rectX + 1, rectY + 1, rectWidth * percent, rectHeight, percent > 0.8 ? 0xFFFF0000 : 0xFFBBFF00);
+                });
+
+                continue;
+            }
+
             Render3D.billboard(x, y + 0.5, z, sizeSetting.getValue(), () ->
             {
                 glEnable(GL_DEPTH_CLAMP);

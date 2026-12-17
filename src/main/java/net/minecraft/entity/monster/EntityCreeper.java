@@ -24,8 +24,8 @@ public class EntityCreeper extends EntityMob
     /**
      * The amount of time since the creeper was close enough to the player to ignite
      */
-    private int timeSinceIgnited;
-    private int fuseTime = 30;
+    public int timeSinceIgnited;
+    public int fuseTime = 30;
 
     /**
      * Explosion radius for this creeper.
