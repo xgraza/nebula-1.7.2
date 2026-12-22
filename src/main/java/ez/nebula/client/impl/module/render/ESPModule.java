@@ -10,24 +10,18 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.player.FreecamModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.util.minecraft.player.EntityUtil;
 import ez.nebula.client.util.render.ColorUtil;
-import ez.nebula.client.util.render.RenderUtil;
 import ez.nebula.client.util.render.gui.ProjectionUtil;
-import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.world.QuadMask;
 import ez.nebula.client.util.render.world.Render3D;
-import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
-import net.minecraft.client.shader.Framebuffer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -99,29 +93,9 @@ public final class ESPModule extends Module
     private final Setting<Boolean> chestsSetting = builder("Chests", true)
             .setDescription("If to render chests")
             .build();
-    private final Setting<Boolean> endPortalsSetting = builder("End Portals", false)
-            .setDescription("If to render end portal blocks")
-            .setVisibility((value) -> modeSetting.getValue() == Mode.SHADER)
-            .build();
-    private final Setting<Boolean> skullsSetting = builder("Skulls", false)
-            .setDescription("If to render heads")
-            .setVisibility((value) -> modeSetting.getValue() == Mode.SHADER)
-            .build();
-    private final Setting<Boolean> redstoneSetting = builder(
-            "Redstone Materials", false)
-            .setDescription("If to render redstone materials (i.e. comparators, repeaters)")
-            .setVisibility((value) -> modeSetting.getValue() == Mode.SHADER)
-            .build();
-    private final Setting<Boolean> signsSetting = builder("Signs", false)
-            .setDescription("If to render signs")
-            .setVisibility((value) -> modeSetting.getValue() == Mode.SHADER)
-            .build();
 
     private final Map<Integer, float[][]> projected = new ConcurrentHashMap<>();
     private final List<Object> renderTargetList = new CopyOnWriteArrayList<>();
-
-    private Framebuffer fb;
-    private int fbHeight, fbWidth, fbScale;
 
     @Override
     public void onDisable()
@@ -129,12 +103,6 @@ public final class ESPModule extends Module
         super.onDisable();
         projected.clear();
         renderTargetList.clear();
-
-        if (fb != null)
-        {
-            fb.framebufferClear();
-        }
-        fb = null;
     }
 
     @Subscribe
@@ -177,30 +145,10 @@ public final class ESPModule extends Module
                 continue;
             }
 
-            if (modeSetting.getValue() == Mode.SHADER)
+            if ((entity instanceof TileEntityChest || entity instanceof TileEntityEnderChest)
+                    && chestsSetting.getValue())
             {
-                if (((entity instanceof TileEntityChest
-                            || entity instanceof TileEntityEnderChest)
-                            && chestsSetting.getValue())
-                        || (entity instanceof TileEntityEndPortal && endPortalsSetting.getValue())
-                        || (entity instanceof TileEntitySkull && skullsSetting.getValue())
-                        || (redstoneSetting.getValue()
-                            && (entity instanceof TileEntityDispenser
-                            || entity instanceof TileEntityComparator
-                            || entity instanceof TileEntityDaylightDetector
-                            || entity instanceof TileEntityPiston
-                            || entity instanceof TileEntityHopper))
-                        || (entity instanceof TileEntitySign && signsSetting.getValue()))
-                {
-                    renderTargetList.add(entity);
-                }
-            } else
-            {
-                if ((entity instanceof TileEntityChest || entity instanceof TileEntityEnderChest)
-                        && chestsSetting.getValue())
-                {
-                    renderTargetList.add(entity);
-                }
+                renderTargetList.add(entity);
             }
         }
     };
@@ -219,14 +167,6 @@ public final class ESPModule extends Module
     @Subscribe(priority = IEventPriorities.LOW)
     private final EventListener<EventRender3D> render3DEventListener = event ->
     {
-        if (modeSetting.getValue() == Mode.SHADER)
-        {
-            MC.mcProfiler.startSection("esp_shader");
-            renderShaderESP(event.getPartialTicks());
-            MC.mcProfiler.endSection();
-            return;
-        }
-
         for (final Object entity : renderTargetList)
         {
             if (modeSetting.getValue() == Mode.CS_GO)
@@ -242,131 +182,6 @@ public final class ESPModule extends Module
             }
         }
     };
-
-    private void renderShaderESP(float tickDelta)
-    {
-        final ScaledResolution r = Render2D.RESOLUTION;
-        if (r == null)
-        {
-            return;
-        }
-        glPushMatrix();
-        glPushAttrib(GL_ALPHA_BITS);
-
-        glDisable(GL_CULL_FACE);
-
-        final boolean renderShadows = Render.renderShadow;
-        Render.renderShadow = false;
-
-        MC.mcProfiler.startSection("fb");
-        if (fb != null)
-        {
-            fb.framebufferClear();
-
-            if (r.getScaledHeight() != fbHeight || r.getScaledWidth() != fbWidth || r.getScaleFactor() != fbScale)
-            {
-                fbHeight = r.getScaledHeight();
-                fbWidth = r.getScaledWidth();
-                fbScale = r.getScaleFactor();
-
-                fb.deleteFramebuffer();
-                fb = new Framebuffer(MC.displayWidth, MC.displayWidth, true);
-            }
-        } else
-        {
-            fb = new Framebuffer(MC.displayWidth, MC.displayWidth, true);
-        }
-        MC.mcProfiler.endStartSection("static_render");
-        fb.bindFramebuffer(false);
-
-        for (final Object renderTarget : renderTargetList)
-        {
-            if (renderTarget instanceof Entity)
-            {
-                RenderManager.instance.renderEntityStatic((Entity) renderTarget, tickDelta, true);
-            } else if (renderTarget instanceof TileEntity)
-            {
-                TileEntityRendererDispatcher.instance.renderTileEntity((TileEntity) renderTarget, tickDelta);
-            }
-        }
-        MC.mcProfiler.endStartSection("bind_fb");
-
-        glEnable(GL_BLEND);
-        OpenGlHelper.glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
-        glEnable(GL_ALPHA_TEST);
-        glDepthMask(false);
-
-        fb.unbindFramebuffer();
-        MC.getFramebuffer().bindFramebuffer(true);
-
-        RenderUtil.ESP_SHADER.use();
-        RenderUtil.ESP_SHADER.set("texture", 0);
-        RenderUtil.ESP_SHADER.set("texelSize", 1.0f / r.getScaledWidth(), 1.0f / r.getScaledHeight());
-        Color c = HUDModule.INSTANCE.primaryColorSetting.getValue();
-        RenderUtil.ESP_SHADER.set("color", c.getRed() / 255.0f, c.getGreen() / 255.0f, c.getBlue() / 255.0f, 1);
-        RenderUtil.ESP_SHADER.set("radius", lineWidthSetting.getValue());
-        RenderUtil.ESP_SHADER.set("opacity", opacitySetting.getValue());
-
-        MC.entityRenderer.disableLightmap(0.0);
-        RenderHelper.disableStandardItemLighting();
-
-        MC.mcProfiler.endStartSection("overlay");
-
-        MC.entityRenderer.setupOverlayRendering();
-        glEnable(GL_TEXTURE_2D);
-
-        glBindTexture(GL_TEXTURE_2D, fb.framebufferTexture);
-        glBegin(GL_QUADS);
-        {
-            glTexCoord2d(0, 1);
-            glVertex2d(0, 0);
-            glTexCoord2d(0, 0);
-            glVertex2d(0, r.getScaledHeight());
-            glTexCoord2d(1, 0);
-            glVertex2d(r.getScaledWidth(), r.getScaledHeight());
-            glTexCoord2d(1, 1);
-            glVertex2d(r.getScaledWidth(), 0);
-        }
-        glEnd();
-
-        RenderUtil.ESP_SHADER.stop();
-
-        MC.mcProfiler.endStartSection("finish");
-
-        MC.entityRenderer.enableLightmap(0);
-
-        Render.renderShadow = renderShadows;
-
-        glDepthMask(true);
-        glEnable(GL_CULL_FACE);
-        glPopAttrib();
-        glPopMatrix();
-
-        MC.entityRenderer.setupOverlayRendering();
-        MC.mcProfiler.endSection();
-    }
-
-    private Framebuffer setupFB(final ScaledResolution res)
-    {
-        if (fb != null)
-        {
-            fb.framebufferClear();
-
-            if (res.getScaledHeight() != fbHeight || res.getScaledWidth() != fbWidth || res.getScaleFactor() != fbScale)
-            {
-                fbHeight = res.getScaledHeight();
-                fbWidth = res.getScaledWidth();
-                fbScale = res.getScaleFactor();
-
-                fb.deleteFramebuffer();
-                return new Framebuffer(MC.displayWidth, MC.displayWidth, true);
-            }
-            return fb;
-        } else
-        {
-            return (fb = new Framebuffer(MC.displayWidth, MC.displayWidth, true));
-        }
-    }
 
     private void renderCSGOESP()
     {
@@ -588,7 +403,7 @@ public final class ESPModule extends Module
                 {
                     return Color.cyan.getRGB();
                 }
-                return HUDModule.INSTANCE.getBaseColor(10);
+                return Theme.special(10);
             } else if (EntityUtil.isEntityPassive((Entity) entity))
             {
                 return Color.green.getRGB();
@@ -606,11 +421,11 @@ public final class ESPModule extends Module
                 return Color.orange.getRGB();
             }
         }
-        return HUDModule.INSTANCE.getBaseColor(10);
+        return Theme.special(10);
     }
 
     private enum Mode
     {
-        BOX, CS_GO, SHADER
+        BOX, CS_GO
     }
 }

@@ -9,8 +9,8 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.math.Timer;
 import ez.nebula.client.util.render.world.QuadMask;
 import ez.nebula.client.util.render.world.Render3D;
@@ -65,9 +65,8 @@ public final class AirPlaceModule extends Module
         MC.mcProfiler.startSection("airPlace");
         final BlockPos pos = new BlockPos(result.blockX, result.blockY, result.blockZ);
         final EnumFacing facing = EnumFacing.faceList[result.sideHit];
-        final int color = HUDModule.INSTANCE.primaryColorSetting.getValueInt(120);
-        Render3D.outlinedAABB(new AxisAlignedBB(pos), 1.5f, QuadMask.mask(facing), color);
-        Render3D.filledAABB(new AxisAlignedBB(pos), QuadMask.mask(facing), color);
+        Render3D.outlinedAABB(new AxisAlignedBB(pos), 1.5f, QuadMask.mask(facing), Theme.primary(120));
+        Render3D.filledAABB(new AxisAlignedBB(pos), QuadMask.mask(facing), Theme.primary(120));
         MC.mcProfiler.endSection();
     };
 

@@ -7,7 +7,7 @@ import ez.nebula.client.api.listener.Subscribe;
 import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.ITypedManager;
 import ez.nebula.client.impl.config.WaypointConfig;
-import ez.nebula.client.impl.module.render.NameProtectModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.impl.module.render.WaypointsModule;
 import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.world.Render3D;

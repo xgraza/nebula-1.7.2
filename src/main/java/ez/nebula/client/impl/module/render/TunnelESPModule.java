@@ -9,6 +9,7 @@ import ez.nebula.client.api.listener.event.world.EventUnloadChunk;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.world.BlockSearcher;
 import ez.nebula.client.util.minecraft.world.BlockUtil;
@@ -96,7 +97,7 @@ public final class TunnelESPModule extends Module
         for (final BlockPos pos : tunnelList)
         {
             final AxisAlignedBB bb = new AxisAlignedBB(pos);
-            Render3D.filledAABB(bb, QuadMask.ALL_FACES, HUDModule.INSTANCE.primaryColorSetting.getValueInt(60));
+            Render3D.filledAABB(bb, QuadMask.ALL_FACES, Theme.primary(60));
         }
         MC.mcProfiler.endSection();
     };

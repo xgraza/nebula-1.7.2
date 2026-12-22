@@ -5,8 +5,7 @@ import ez.nebula.client.api.config.ConfigManager;
 import ez.nebula.client.api.manager.account.AccountManager;
 import ez.nebula.client.api.manager.command.CommandManager;
 import ez.nebula.client.api.manager.friend.FriendManager;
-import ez.nebula.client.api.manager.hud.HUDManager;
-import ez.nebula.client.api.manager.hud2.HUDElementManager;
+import ez.nebula.client.api.manager.hud.HUDElementManager;
 import ez.nebula.client.api.manager.key.KeyManager;
 import ez.nebula.client.api.manager.module.ModuleManager;
 import ez.nebula.client.api.manager.toast.ToastManager;
@@ -87,8 +86,7 @@ public final class Nebula
     public static final ConfigManager CONFIGS = new ConfigManager();
     public static final KeyManager KEYS = new KeyManager();
     public static final CommandManager COMMANDS = new CommandManager();
-    public static final HUDManager HUD_OLD = new HUDManager();
-    public static final HUDElementManager HUD_NEW = new HUDElementManager();
+    public static final HUDElementManager HUD = new HUDElementManager();
     public static final ModuleManager MODULES = new ModuleManager();
     public static final AccountManager ACCOUNTS = new AccountManager();
     public static final FriendManager FRIENDS = new FriendManager();
@@ -120,8 +118,7 @@ public final class Nebula
         final long startTime = System.nanoTime();
 
         KEYS.init();
-        HUD_OLD.init();
-        HUD_NEW.init();
+        HUD.init();
         COMMANDS.init();
         MODULES.init();
         SERVER.init();

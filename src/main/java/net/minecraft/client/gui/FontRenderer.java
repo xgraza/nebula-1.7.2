@@ -3,7 +3,7 @@ package net.minecraft.client.gui;
 import com.ibm.icu.text.ArabicShaping;
 import com.ibm.icu.text.ArabicShapingException;
 import com.ibm.icu.text.Bidi;
-import ez.nebula.client.impl.module.render.HUDModule;
+import ez.nebula.client.api.manager.theme.Theme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureManager;
@@ -508,7 +508,7 @@ public class FontRenderer implements IResourceManagerReloadListener
                     this.setColor(this.red, this.blue, this.green, this.alpha);
                 } else if (var5 == 22)
                 {
-                    Color color = new Color(HUDModule.INSTANCE.getBaseColor(10));
+                    Color color = new Color(Theme.special(10));
                     if (par2)
                     {
                         color = color.darker().darker().darker();

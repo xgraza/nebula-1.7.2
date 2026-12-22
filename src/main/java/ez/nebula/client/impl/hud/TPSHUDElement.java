@@ -1,44 +1,30 @@
 package ez.nebula.client.impl.hud;
 
 import ez.nebula.client.Nebula;
-import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
+import ez.nebula.client.api.manager.hud.type.TextHUDElement;
 import ez.nebula.client.api.setting.Setting;
-import ez.nebula.client.impl.module.render.HUDModule;
-import ez.nebula.client.util.render.font.Fonts;
-import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.EnumChatFormatting;
 
 /**
  * @author xgraza
- * @since 05/21/26
+ * @since 9/6/26
  */
-@HUDManifest(name = "TPS",
-        description = "Displays the server average TPS",
-        x = 2, y = 2)
-public final class TPSHUDElement extends HUDElement
+@HUDManifest(value = "TPS", description = "Displays the ticks per second the server is executing")
+public final class TPSHUDElement extends TextHUDElement
 {
-    private final Setting<Boolean> currentSetting = builder("Show Current", true)
-            .setDescription("If to show the current TPS")
+    private final Setting<Boolean> showCurrentSetting = builder("Show Current", false)
+            .setDescription("If to show the current calculated TPS versus the average")
             .build();
 
     @Override
-    public void init()
+    public String text()
     {
-        super.init();
-        setHeight(Fonts.POPPINS.getFontHeight() + (getPadding() * 2));
-    }
-
-    @Override
-    public void render(final ScaledResolution res)
-    {
-        String formatted = String.format("TPS: %s%.2f",
-                EnumChatFormatting.GRAY, Nebula.SERVER.averageTPS());
-        if (currentSetting.getValue())
-        {
-            formatted += " [" + String.format("%.2f", Nebula.SERVER.tps()) + "]";
-        }
-        setWidth(Fonts.POPPINS.getStringWidth(formatted) + (getPadding() * 4));
-        Fonts.POPPINS.drawStringShadow(formatted, getX() + getPadding(), getY() + getPadding(), HUDModule.INSTANCE.getBaseColor(10));
+        return EnumChatFormatting.NEBULA_CLIENT_COLOR
+                + "TPS: "
+                + EnumChatFormatting.GRAY
+                + String.format("%.1f", showCurrentSetting.getValue()
+                    ? Nebula.SERVER.tps()
+                    : Nebula.SERVER.averageTPS());
     }
 }

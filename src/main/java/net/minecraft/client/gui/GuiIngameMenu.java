@@ -2,9 +2,9 @@ package net.minecraft.client.gui;
 
 import ez.nebula.client.BuildConfig;
 import ez.nebula.client.Environment;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.impl.module.player.AntiDisconnectModule;
 import ez.nebula.client.impl.module.player.AutoReconnectModule;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.render.font.Fonts;
 import ez.nebula.client.worlddownloader.WorldDownloader;
 import ez.nebula.client.worlddownloader.WorldDownloaderGUIScreen;
@@ -164,7 +164,7 @@ public class GuiIngameMenu extends GuiScreen
         if (BuildConfig.ENV == Environment.PRIVATE)
         {
             final String text = "Nebula A.S.S version - please don't distribute!";
-            Fonts.POPPINS.drawStringShadow(text, width - Fonts.POPPINS.getStringWidth(text) - 2, height - Fonts.POPPINS.getFontHeight() - 2, HUDModule.INSTANCE.getBaseColor(10));
+            Fonts.POPPINS.drawStringShadow(text, width - Fonts.POPPINS.getStringWidth(text) - 2, height - Fonts.POPPINS.getFontHeight() - 2, Theme.special(10));
         }
     }
 }

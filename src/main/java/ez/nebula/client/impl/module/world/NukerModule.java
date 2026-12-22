@@ -9,12 +9,12 @@ import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
 import ez.nebula.client.api.manager.module.type.InteractionModule;
 import ez.nebula.client.api.manager.module.type.RotationPriority;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.ModuleRotationPriorities;
 import ez.nebula.client.impl.module.combat.AutoBedModule;
 import ez.nebula.client.impl.module.combat.KillAuraModule;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.math.MathUtil;
 import ez.nebula.client.util.minecraft.player.PlayerUtil;
 import ez.nebula.client.util.minecraft.world.BlockInfo;
@@ -89,8 +89,8 @@ public final class NukerModule extends InteractionModule
                 continue;
             }
             final AxisAlignedBB bb = new AxisAlignedBB(pos);
-            Render3D.filledAABB(bb, QuadMask.ALL_FACES, HUDModule.INSTANCE.primaryColorSetting.getValueInt(80));
-            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, HUDModule.INSTANCE.primaryColorSetting.getValueInt());
+            Render3D.filledAABB(bb, QuadMask.ALL_FACES, Theme.primary(80));
+            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, Theme.primary());
         }
         if (info != null)
         {

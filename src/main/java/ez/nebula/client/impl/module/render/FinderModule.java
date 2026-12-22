@@ -12,6 +12,7 @@ import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleInstance;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.world.BlockSearcher;
 import ez.nebula.client.util.render.world.QuadMask;
@@ -91,8 +92,8 @@ public final class FinderModule extends Module
         for (final BlockPos pos : posSet)
         {
             final AxisAlignedBB bb = new AxisAlignedBB(pos);
-            Render3D.filledAABB(bb, QuadMask.ALL_FACES, HUDModule.INSTANCE.primaryColorSetting.getValueInt(80));
-            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, HUDModule.INSTANCE.primaryColorSetting.getValueInt());
+            Render3D.filledAABB(bb, QuadMask.ALL_FACES, Theme.primary(80));
+            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, Theme.primary());
         }
         MC.mcProfiler.endSection();
     };

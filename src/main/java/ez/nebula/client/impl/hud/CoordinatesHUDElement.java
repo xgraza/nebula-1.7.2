@@ -1,11 +1,9 @@
 package ez.nebula.client.impl.hud;
 
-import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
+import ez.nebula.client.api.manager.hud.type.TextHUDElement;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.util.minecraft.player.PlayerUtil;
-import ez.nebula.client.util.render.font.Fonts;
-import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.Vec3;
@@ -14,25 +12,23 @@ import java.util.TreeMap;
 
 /**
  * @author xgraza
- * @since 3/23/26
+ * @since 9/16/26
  */
-@HUDManifest(name = "Coordinates",
-        description = "Displays overworld and nether coordinates, with your direction",
-        x = 2, y = 2)
-public final class CoordinatesHUDElement extends HUDElement
+@HUDManifest(value = "Coordinates", description = "Renders your coordinates")
+public final class CoordinatesHUDElement extends TextHUDElement
 {
-    private static final TreeMap<Integer, String> DIRECTION_MAP = new TreeMap<>();
+    private static final TreeMap<Integer, String[]> DIRECTION_MAP = new TreeMap<>();
 
     static
     {
-        DIRECTION_MAP.put(0, "South");
-        DIRECTION_MAP.put(45, "South West");
-        DIRECTION_MAP.put(90, "West");
-        DIRECTION_MAP.put(135, "North West");
-        DIRECTION_MAP.put(180, "North");
-        DIRECTION_MAP.put(225, "North East");
-        DIRECTION_MAP.put(270, "East");
-        DIRECTION_MAP.put(315, "South East");
+        DIRECTION_MAP.put(0,   new String[] { "South", "S" });
+        DIRECTION_MAP.put(45,  new String[] { "South West", "SW" });
+        DIRECTION_MAP.put(90,  new String[] { "West", "W" });
+        DIRECTION_MAP.put(135, new String[] { "North West", "NW" });
+        DIRECTION_MAP.put(180, new String[] { "North", "N" });
+        DIRECTION_MAP.put(225, new String[] { "North East", "NE" });
+        DIRECTION_MAP.put(270, new String[] { "East", "E" });
+        DIRECTION_MAP.put(315, new String[] { "South East", "SE" });
     }
 
     private final Setting<Boolean> netherCoordinatesSetting = builder("Nether Coordinates", true)
@@ -53,15 +49,7 @@ public final class CoordinatesHUDElement extends HUDElement
             .build();
 
     @Override
-    public void render(final ScaledResolution res)
-    {
-        final String text = getString();
-        setWidth(Fonts.POPPINS.getStringWidth(text) + (getPadding() * 2.0));
-        setHeight(Fonts.POPPINS.getFontHeight() + (getPadding() * 2.0));
-        Fonts.POPPINS.drawStringShadow(text, x, y, -1);
-    }
-
-    private String getString()
+    public String text()
     {
         final StringBuilder builder = new StringBuilder();
 
@@ -70,29 +58,10 @@ public final class CoordinatesHUDElement extends HUDElement
             final Integer key = DIRECTION_MAP.floorKey(Math.abs((int) (MC.thePlayer.rotationYaw % 360.0f)));
             if (key != null)
             {
-                final String dir = DIRECTION_MAP.get(key);
+                final String[] dir = DIRECTION_MAP.get(key);
 
                 builder.append(EnumChatFormatting.DARK_GRAY);
-                if (!axisSetting.getValue())
-                {
-                    builder.append("(");
-                }
-                if (shortenedSetting.getValue())
-                {
-                    final String[] parts = dir.split(" ");
-                    builder.append(parts[0].charAt(0));
-                    if (parts.length == 2)
-                    {
-                        builder.append(parts[1].charAt(0));
-                    }
-                } else
-                {
-                    builder.append(dir);
-                }
-                if (!axisSetting.getValue())
-                {
-                    builder.append(")");
-                }
+                builder.append(dir[shortenedSetting.getValue() ? 1 : 0]);
                 builder.append(EnumChatFormatting.RESET);
             }
             builder.append(" ");
@@ -129,12 +98,12 @@ public final class CoordinatesHUDElement extends HUDElement
             if (MC.thePlayer.dimension != -1)
             {
                 builder.append(EnumChatFormatting.RED);
-                builder.append(String.format("(N: %.1f, %.1f)", pos.xCoord / 8.0, pos.zCoord / 8.0));
+                builder.append(String.format("(%.1f, %.1f)", pos.xCoord / 8.0, pos.zCoord / 8.0));
                 builder.append(EnumChatFormatting.RESET);
             } else
             {
                 builder.append(EnumChatFormatting.BLUE);
-                builder.append(String.format("(OV: %.1f, %.1f)", pos.xCoord * 8.0, pos.zCoord * 8.0));
+                builder.append(String.format("(%.1f, %.1f)", pos.xCoord * 8.0, pos.zCoord * 8.0));
                 builder.append(EnumChatFormatting.RESET);
             }
         }

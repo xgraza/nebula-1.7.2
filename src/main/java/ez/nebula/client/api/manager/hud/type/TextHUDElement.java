@@ -1,6 +1,6 @@
-package ez.nebula.client.api.manager.hud2.type;
+package ez.nebula.client.api.manager.hud.type;
 
-import ez.nebula.client.api.manager.hud2.HUDElement;
+import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.util.render.font.Fonts;
 import net.minecraft.client.gui.ScaledResolution;
 

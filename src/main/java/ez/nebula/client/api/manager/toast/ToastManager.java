@@ -2,11 +2,13 @@ package ez.nebula.client.api.manager.toast;
 
 import ez.nebula.client.api.listener.EventBus;
 import ez.nebula.client.api.listener.EventListener;
+import ez.nebula.client.api.listener.IEventPriorities;
 import ez.nebula.client.api.listener.Subscribe;
 import ez.nebula.client.api.listener.event.render.EventRender2D;
 import ez.nebula.client.api.manager.ITypedManager;
 import ez.nebula.client.api.manager.toast.trait.ToastType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ScaledResolution;
 
 import java.util.List;
 import java.util.Map;
@@ -27,7 +29,7 @@ public final class ToastManager implements ITypedManager<Toast>
     private final Map<Integer, Toast> toastIdMap = new ConcurrentHashMap<>();
     private final List<Toast> toastList = new CopyOnWriteArrayList<>();
 
-    @Subscribe
+    @Subscribe(priority = IEventPriorities.LOW)
     private final EventListener<EventRender2D> render2DEventListener = event ->
     {
         if (toastList.isEmpty())
@@ -35,7 +37,18 @@ public final class ToastManager implements ITypedManager<Toast>
             return;
         }
         MC.mcProfiler.startSection("toasts");
-        double posY = event.getResolution().getScaledHeight() - 50;
+        renderToasts(event.getResolution());
+        MC.mcProfiler.endSection();
+    };
+
+    public void renderToasts(final ScaledResolution resolution)
+    {
+        if (toastList.isEmpty())
+        {
+            return;
+        }
+        MC.mcProfiler.startSection("toasts");
+        double posY = resolution.getScaledHeight() - 50;
         for (final Toast toast : toastList)
         {
             if (toast.isDead())
@@ -44,10 +57,10 @@ public final class ToastManager implements ITypedManager<Toast>
                 toastList.remove(toast);
                 continue;
             }
-            posY -= (toast.render(posY, event.getResolution()) + TOAST_PADDING);
+            posY -= (toast.render(posY, resolution) + TOAST_PADDING);
         }
         MC.mcProfiler.endSection();
-    };
+    }
 
     @Override
     public void init()
@@ -105,6 +118,10 @@ public final class ToastManager implements ITypedManager<Toast>
         if (toastIdMap.containsKey(id))
         {
             edit(id, toast.getTitle(), toast.getDetails());
+            return;
+        }
+        if (MC.theWorld == null)
+        {
             return;
         }
         toastIdMap.put(id, toast);

@@ -8,7 +8,7 @@ import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
 import ez.nebula.client.api.setting.Setting;
-import ez.nebula.client.impl.gui.hud.HUDEditorScreen;
+import ez.nebula.client.impl.gui.hud2.HUDEditorScreen;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiEditSign;
@@ -32,12 +32,12 @@ public final class InvWalkModule extends Module
     // preset GUI screens that require keyboard input that may be annoying to use with inv walk
     private static final List<Class<? extends GuiScreen>> SCREEN_BLACKLIST = Lists.newArrayList(
             GuiChat.class,
-            HUDEditorScreen.class,
             GuiContainerCreative.class,
             GuiCommandBlock.class,
             GuiEditSign.class,
             GuiScreenBook.class,
-            GuiRepair.class);
+            GuiRepair.class,
+            HUDEditorScreen.class);
     private static final int MOUSE_KEY_OFFSET = 100;
 
     private final Setting<Boolean> allowBlacklistedGUIsSetting = builder("Allow Blacklisted GUIs", false)

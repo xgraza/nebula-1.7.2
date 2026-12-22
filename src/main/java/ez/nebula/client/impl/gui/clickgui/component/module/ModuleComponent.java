@@ -2,6 +2,7 @@ package ez.nebula.client.impl.gui.clickgui.component.module;
 
 import ez.nebula.client.api.manager.key.Key;
 import ez.nebula.client.api.manager.module.Module;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.ColorSetting;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
@@ -11,7 +12,6 @@ import ez.nebula.client.api.setting.block.BlockValue;
 import ez.nebula.client.impl.gui.clickgui.component.IComponentDescription;
 import ez.nebula.client.impl.gui.clickgui.component.value.*;
 import ez.nebula.client.impl.gui.clickgui.component.value.color.ColorSettingComponent;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.io.SoundUtil;
 import ez.nebula.client.util.render.animation.Animation;
 import ez.nebula.client.util.render.animation.AnimationEasing;
@@ -93,7 +93,7 @@ public final class ModuleComponent extends GUIComponent implements IGUIInputList
         hoverAnimation.setState(isMouseIn(mouseX, mouseY));
 
         Render2D.roundedRectangle(x, y, width, getHeight(), 1.5f,
-                module.isToggled() ? HUDModule.INSTANCE.getPrimary() : PANEL_BACKGROUND_COLOR);
+                module.isToggled() ? Theme.primary() : PANEL_BACKGROUND_COLOR);
         final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
         Fonts.POPPINS.drawStringShadow(module.getManifest().name(),
                 x + (PADDING * 4) + (2.5 * hoverAnimation.getEasedFactor()),

@@ -1,4 +1,4 @@
-package ez.nebula.client.api.manager.hud2;
+package ez.nebula.client.api.manager.hud;
 
 import ez.nebula.client.Nebula;
 import ez.nebula.client.api.listener.EventBus;
@@ -6,8 +6,8 @@ import ez.nebula.client.api.listener.EventListener;
 import ez.nebula.client.api.listener.Subscribe;
 import ez.nebula.client.api.listener.event.game.EventTick;
 import ez.nebula.client.api.manager.ITypedManager;
-import ez.nebula.client.impl.config.HUD2Config;
-import ez.nebula.client.impl.hud2.*;
+import ez.nebula.client.impl.config.HUDConfig;
+import ez.nebula.client.impl.hud.*;
 import ez.nebula.client.util.render.gui.Render2D;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -24,7 +24,7 @@ public final class HUDElementManager implements ITypedManager<HUDElement>
     static final Logger LOGGER = LogManager.getLogger("HUD");
 
     private final List<HUDElement> elementList = new ArrayList<>();
-    private final HUD2Config config = new HUD2Config(this);
+    private final HUDConfig config = new HUDConfig(this);
 
     public double prevHeight = -1, prevWidth = -1;
     public int prevScale = -1;
@@ -58,10 +58,13 @@ public final class HUDElementManager implements ITypedManager<HUDElement>
     public void init()
     {
         register(new ArmorHUDElement());
+        register(new ArraylistHUDElement());
         register(new CoordinatesHUDElement());
         register(new FPSHUDElement());
         register(new HealthHUDElement());
+        register(new PotionStatusHUDElement());
         register(new SpeedHUDElement());
+        register(new TargetDisplayHUDElement());
         register(new TPSHUDElement());
         register(new WatermarkHUDElement());
 

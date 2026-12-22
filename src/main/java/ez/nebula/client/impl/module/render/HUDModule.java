@@ -1,10 +1,8 @@
 package ez.nebula.client.impl.module.render;
 
 import ez.nebula.client.Nebula;
-import ez.nebula.client.api.listener.EventBus;
 import ez.nebula.client.api.listener.EventListener;
 import ez.nebula.client.api.listener.Subscribe;
-import ez.nebula.client.api.listener.event.game.EventTick;
 import ez.nebula.client.api.listener.event.render.EventRender2D;
 import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.module.Module;
@@ -15,18 +13,21 @@ import ez.nebula.client.api.setting.ColorSetting;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
-import ez.nebula.client.impl.gui.hud.HUDEditorScreen;
-import ez.nebula.client.util.render.ColorUtil;
+import ez.nebula.client.impl.gui.hud2.HUDEditorScreen;
+import ez.nebula.client.util.render.font.AWTFontRenderer;
 import ez.nebula.client.util.render.gui.Render2D;
+import net.minecraft.client.gui.GuiChat;
 
 import java.awt.Color;
 
+import static org.lwjgl.opengl.GL11.*;
+
 /**
  * @author xgraza
- * @since 02/26/25
+ * @since 12/20/26
  */
 @ModuleManifest(name = "HUD",
-        description = "Displays important information in the game GUI",
+        description = "Displays client information and manages the look & feel",
         category = ModuleCategory.RENDER)
 public final class HUDModule extends Module
 {
@@ -55,125 +56,72 @@ public final class HUDModule extends Module
             .setDescription("The speed at which the rainbow should go")
             .setVisibility((value) -> colorModeSetting.getValue() == ColorMode.RAINBOW)
             .build();
-    public final Setting<Boolean> forceInBoundsSetting = builder("Force in bounds", true)
-            .setDescription("Force in bounds when moving around a HUD element or screen resize")
+    private final Setting<Boolean> showGUISetting = builder("Open HUD Editor...", false)
+            .setDescription("Click this to open the HUD editor")
+            .onValueChanged(this::handleGUI)
             .build();
 
-    public double prevWidth = -1, prevHeight = -1;
-
-    public HUDModule()
+    private void handleGUI(final boolean value)
     {
-        // automatically toggle & hide
-        setHidden(true);
-        setToggled(true);
-
-        EventBus.subscribe(new Object()
+        if (MC.thePlayer == null || MC.theWorld == null || !value)
         {
-            @Subscribe
-            private final EventListener<EventTick> tickEventListener = event ->
-            {
-                if (Render2D.RESOLUTION == null || MC.thePlayer == null)
-                {
-                    return;
-                }
-                // scale hud elements automatically
-                final double width = Render2D.RESOLUTION.getScaledWidth_double();
-                final double height = Render2D.RESOLUTION.getScaledHeight_double();
-                if (prevHeight != -1 && prevWidth != -1 && (width != prevWidth || height != prevHeight))
-                {
-                    final double scaleX = width / prevWidth;
-                    final double scaleY = height / prevHeight;
-                    for (final HUDElement element : Nebula.HUD_OLD.getAll())
-                    {
-                        element.setX(element.getX() * scaleX);
-                        element.setY(element.getY() * scaleY);
-                        if (forceInBoundsSetting.getValue())
-                        {
-                            if (element.getX() < 0)
-                            {
-                                element.setX(0);
-                            }
-
-                            if (element.getY() < 0)
-                            {
-                                element.setY(0);
-                            }
-
-                            if (element.getX() + element.getWidth() > width)
-                            {
-                                element.setX(width - element.getWidth());
-                            }
-
-                            if (element.getY() + element.getHeight() > height)
-                            {
-                                element.setY(height - element.getHeight());
-                            }
-                        }
-                    }
-                }
-                prevWidth = width;
-                prevHeight = height;
-            };
-        });
-    }
-
-    @Override
-    public void discoverSettings()
-    {
-        super.discoverSettings();
-        for (final HUDElement element : Nebula.HUD_OLD.getAll())
-        {
-            final Setting<Boolean> setting = new Setting.Builder<>(element.getManifest().name(), false)
-                    .setDescription(element.getManifest().description())
-                    .build();
-            registerSetting(setting);
-            element.setToggledSetting(setting);
+            return;
         }
+        if (showGUISetting != null)
+        {
+            showGUISetting.setValue(false);
+        }
+        MC.displayGuiScreen(new HUDEditorScreen(MC.currentScreen));
     }
 
     @Subscribe
     private final EventListener<EventRender2D> render2DEventListener = event ->
     {
-        if (MC.gameSettings.showDebugInfo || MC.currentScreen instanceof HUDEditorScreen)
+        if (MC.currentScreen instanceof HUDEditorScreen || MC.gameSettings.showDebugInfo)
         {
             return;
         }
-        MC.mcProfiler.startSection("nHUD");
-        for (final HUDElement element : Nebula.HUD_OLD.getAll())
+
+        MC.mcProfiler.startSection("nebulaHud");
+
+        glPushMatrix();
+        glScaled(Render2D.getGUIScaleFactor(), Render2D.getGUIScaleFactor(), Render2D.getGUIScaleFactor());
+
+        double maxPosY = event.getResolution().getScaledHeight_double();
+        if (MC.currentScreen instanceof GuiChat)
         {
-            if (element.isToggled())
+            maxPosY -= 15;
+        }
+
+        AWTFontRenderer.DYNAMIC_FONT_RESIZING = false;
+
+        for (final HUDElement element : Nebula.HUD.getAll())
+        {
+            if (!element.isToggled())
             {
-                //MC.mcProfiler.startSection(element.getManifest().name());
-                element.render(event.getResolution());
-                //MC.mcProfiler.endSection();
+                continue;
+            }
+
+            final double translateY = ((element.getY() + element.getHeight()) - maxPosY);
+            if (translateY >= 1)
+            {
+                glTranslated(0, -translateY, 0);
+            }
+
+            element.render(event.getResolution());
+
+            if (translateY >= 1)
+            {
+                glTranslated(0, translateY, 0);
             }
         }
+
+        AWTFontRenderer.DYNAMIC_FONT_RESIZING = true;
+
+        glPopMatrix();
+
         MC.mcProfiler.endSection();
     };
-
-    public int getPrimary()
-    {
-        return primaryColorSetting.getValue().getRGB();
-    }
-
-    public int getBaseColor(int meta)
-    {
-        switch (colorModeSetting.getValue())
-        {
-            case STATIC:
-                return getPrimary();
-
-            case WHITE:
-                return Color.white.getRGB();
-
-            case RAINBOW:
-                return ColorUtil.rainbowCycle(meta, speedSetting.getValue());
-
-            case GRADIENT_RAINBOW:
-                return ColorUtil.gradientRainbow(primaryColorSetting.getValue(), minBrightnessSetting.getValue(), meta);
-        }
-        return getPrimary();
-    }
 
     public enum ColorMode
     {

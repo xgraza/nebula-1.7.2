@@ -1,6 +1,6 @@
 package ez.nebula.client.util.render.world;
 
-import ez.nebula.client.impl.module.render.EntityCullingModule;
+import ez.nebula.client.impl.module.render.PerformanceModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -28,7 +28,7 @@ public final class EntityCulling
 
     public static boolean isInactive()
     {
-        return !EntityCullingModule.INSTANCE.isToggled();
+        return !PerformanceModule.INSTANCE.isEntityCulling();
     }
 
     public static int getQuery()

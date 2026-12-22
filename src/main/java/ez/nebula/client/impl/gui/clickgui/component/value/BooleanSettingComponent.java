@@ -1,9 +1,9 @@
 package ez.nebula.client.impl.gui.clickgui.component.value;
 
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.gui.clickgui.component.ComponentWithSetting;
 import ez.nebula.client.impl.gui.clickgui.component.IComponentDescription;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.io.SoundUtil;
 import ez.nebula.client.util.render.animation.Animation;
 import ez.nebula.client.util.render.animation.AnimationEasing;
@@ -56,7 +56,7 @@ public final class BooleanSettingComponent extends GUIComponent implements IGUII
         Render2D.roundedRectangle(posX + (dimensions - factoredDimension),
                 posY + (dimensions - factoredDimension),
                 factoredDimension, factoredDimension,
-                3.5f, HUDModule.INSTANCE.getPrimary());
+                3.5f, Theme.primary());
     }
 
     @Override

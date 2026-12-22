@@ -1,6 +1,6 @@
 package ez.nebula.client.util.render.font;
 
-import ez.nebula.client.impl.module.render.HUDModule;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.util.render.RenderUtil;
 import ez.nebula.client.util.render.gui.Render2D;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -197,7 +197,7 @@ public final class AWTFontRenderer
                     }
                     case 'z':
                     {
-                        Color c = new Color(HUDModule.INSTANCE.getBaseColor(10));
+                        Color c = new Color(Theme.special(10));
                         if (shadow)
                         {
                             c = c.darker().darker();

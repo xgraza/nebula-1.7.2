@@ -7,7 +7,7 @@ import ez.nebula.client.api.listener.event.world.EventChangeWorld;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
-import ez.nebula.client.api.setting.ColorSetting;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.util.math.MathUtil;
@@ -131,8 +131,6 @@ public final class BreadcrumbsModule extends Module
         glEnable(GL_ALPHA_TEST);
         glDisable(GL_DEPTH_TEST);
 
-        final ColorSetting cs = (ColorSetting) HUDModule.INSTANCE.primaryColorSetting;
-
         glBegin(GL_LINE_STRIP);
         {
             for (final Breadcrumb breadcrumb : breadcrumbList)
@@ -162,7 +160,7 @@ public final class BreadcrumbsModule extends Module
                     continue;
                 }
 
-                RenderUtil.setGLColor(cs.getValueInt(alpha));
+                RenderUtil.setGLColor(Theme.primary(alpha));
                 final Vec3 vec = breadcrumb.vec.addVector(-RenderManager.renderPosX, -RenderManager.renderPosY, -RenderManager.renderPosZ);
                 glVertex3d(vec.xCoord, vec.yCoord, vec.zCoord);
             }

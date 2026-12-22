@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.tileentity;
 
-import ez.nebula.client.impl.module.render.NameProtectModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.impl.module.render.NoRenderModule;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.FontRenderer;

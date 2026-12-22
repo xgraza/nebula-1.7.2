@@ -8,6 +8,7 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
@@ -234,7 +235,7 @@ public final class TracersModule extends Module
             }
             case CLIENT:
             {
-                RenderUtil.setGLColor(HUDModule.INSTANCE.getBaseColor(10));
+                RenderUtil.setGLColor(Theme.special(10));
                 break;
             }
         }

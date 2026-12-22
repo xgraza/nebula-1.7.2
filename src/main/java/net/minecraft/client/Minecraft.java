@@ -19,7 +19,7 @@ import ez.nebula.client.impl.gui.clickgui.ClickGUIScreen;
 import ez.nebula.client.impl.gui.startup.LoadingScreen;
 import ez.nebula.client.impl.module.player.AutoReconnectModule;
 import ez.nebula.client.impl.module.render.CameraClipModule;
-import ez.nebula.client.impl.module.render.UnfocusedCPUModule;
+import ez.nebula.client.impl.module.render.PerformanceModule;
 import ez.nebula.client.util.render.font.Fonts;
 import ez.nebula.client.util.render.gui.Render2D;
 import net.minecraft.block.Block;
@@ -1090,9 +1090,9 @@ public class Minecraft
 
     public int getLimitFramerate()
     {
-        if (UnfocusedCPUModule.INSTANCE.isToggled() && !Display.isActive())
+        if (PerformanceModule.INSTANCE.isUnfocusedFPS() && !Display.isActive())
         {
-            return UnfocusedCPUModule.INSTANCE.fpsSetting.getValue();
+            return 1;
         }
         if (currentScreen instanceof ClickGUIScreen)
         {

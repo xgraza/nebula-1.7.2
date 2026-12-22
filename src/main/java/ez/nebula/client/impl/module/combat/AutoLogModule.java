@@ -10,6 +10,7 @@ import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
+import ez.nebula.client.impl.module.player.AutoReconnectModule;
 import ez.nebula.client.impl.module.player.FreecamModule;
 import ez.nebula.client.impl.module.world.FakePlayerModule;
 import ez.nebula.client.util.io.SoundUtil;
@@ -49,6 +50,9 @@ public final class AutoLogModule extends Module
             .setDescription("If to log off even if the player is your friend")
             .setVisibility((value) -> visualRangeSetting.getValue())
             .build();
+    private final Setting<Boolean> autoReconnectSetting = builder("Reconnect Override", false)
+            .setDescription("If to make AutoReconnect ignore automatic reconnects after an AutoLog occurs")
+            .build();
 
     @Subscribe
     private final EventListener<EventAddEntity> addEntityEventListener = event ->
@@ -67,7 +71,6 @@ public final class AutoLogModule extends Module
                 return;
             }
             closeChannel("&c%s&7 entered your visual range!", player.getCommandSenderName());
-            toggle();
         }
     };
 
@@ -81,7 +84,6 @@ public final class AutoLogModule extends Module
                 return;
             }
             closeChannel("Health was at &c%.1f&7!", MC.thePlayer.getHealth());
-            toggle();
         }
     };
 
@@ -101,6 +103,15 @@ public final class AutoLogModule extends Module
         {
             return;
         }
+        if (autoReconnectSetting.getValue())
+        {
+            AutoReconnectModule.INSTANCE.setLastServer(null);
+            notifyWarn("AutoReconnect will not reconnect you to the server, and AutoLog has been turned off", 10000L);
+        } else
+        {
+            notifyWarn("AutoLog has been turned off", 10000L);
+        }
         MC.thePlayer.sendQueue.getNetworkManager().closeChannel(componentList.get(0));
+        toggle();
     }
 }

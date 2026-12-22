@@ -13,23 +13,29 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 
 import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL11.GL_LIGHTING;
+import static org.lwjgl.opengl.GL11.glPopMatrix;
+import static org.lwjgl.opengl.GL11.glScaled;
+import static org.lwjgl.opengl.GL11.glTranslated;
 
 /**
  * @author xgraza
- * @since 5/21/26
+ * @since 12/20/26
  */
-@HUDManifest(name = "PotionStatus",
-        description = "Shows active potion effects",
-        x = 2, y = 2, width = 100, height = 100)
+@HUDManifest(value = "PotionStatus",
+        description = "Shows all active potion effects",
+        defaultHeight = 100,
+        defaultWidth = 100)
 public final class PotionStatusHUDElement extends HUDElement
 {
+    private static final double PADDING = 1.0;
     private static final ResourceLocation CONTAINER_LOCATION = new ResourceLocation(
             "textures/gui/container/inventory.png");
 
     @Override
     public void render(final ScaledResolution res)
     {
-        double posY = getY() + getHeight() - (getPadding() * 2);
+        double posY = getY() + getHeight() - (PADDING * 2);
         for (final PotionEffect effect : MC.thePlayer.getActivePotionEffects())
         {
             final String formatted = String.format("%s %s%s: %s",
@@ -43,8 +49,8 @@ public final class PotionStatusHUDElement extends HUDElement
                 setWidth(textWidth);
             }
 
-            posY -= Fonts.POPPINS.getFontHeight() + getPadding();
-            double posX = getX() + getWidth() - textWidth - (getPadding() * 2);
+            posY -= Fonts.POPPINS.getFontHeight() + PADDING;
+            double posX = getX() + getWidth() - textWidth - (PADDING * 2);
 
             final Potion potion = Potion.potionTypes[effect.getPotionID()];
             Fonts.POPPINS.drawStringShadow(formatted, posX, posY, potion.getLiquidColor());
@@ -56,7 +62,7 @@ public final class PotionStatusHUDElement extends HUDElement
                 glDisable(GL_LIGHTING);
                 final int iconIndex = potion.getStatusIconIndex();
                 MC.getTextureManager().bindTexture(CONTAINER_LOCATION);
-                glTranslated(posX - (getPadding() * 2) - 9, posY + (getPadding() * 2), 0.0);
+                glTranslated(posX - (PADDING * 2) - 9, posY + (PADDING * 2), 0.0);
                 glScaled(0.5, 0.5, 0.5);
                 Gui.drawTexturedModalRectX(0, 0, iconIndex % 8 * 18, 198 + iconIndex / 8 * 18, 18, 18);
                 glPopMatrix();

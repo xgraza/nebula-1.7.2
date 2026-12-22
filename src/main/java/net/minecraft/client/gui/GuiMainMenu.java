@@ -3,9 +3,9 @@ package net.minecraft.client.gui;
 import ez.nebula.client.BuildConfig;
 import ez.nebula.client.Environment;
 import ez.nebula.client.Nebula;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.impl.gui.account.AccountSelectorScreen;
 import ez.nebula.client.impl.module.render.ClickGUIModule;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.render.font.Fonts;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.SplashTextProvider;
@@ -516,7 +516,7 @@ public class GuiMainMenu extends GuiScreen
         if (BuildConfig.ENV == Environment.PRIVATE)
         {
             final String text = "Nebula A.S.S version - please don't distribute!";
-            Fonts.POPPINS.drawStringShadow(text, width - Fonts.POPPINS.getStringWidth(text) - 2, 0, HUDModule.INSTANCE.getBaseColor(10));
+            Fonts.POPPINS.drawStringShadow(text, width - Fonts.POPPINS.getStringWidth(text) - 2, 0, Theme.special(10));
         }
     }
 

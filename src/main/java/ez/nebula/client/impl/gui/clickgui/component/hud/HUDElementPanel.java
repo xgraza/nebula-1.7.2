@@ -1,7 +1,8 @@
 package ez.nebula.client.impl.gui.clickgui.component.hud;
 
-import ez.nebula.client.api.manager.hud2.HUDElement;
+import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.key.Key;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.ColorSetting;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
@@ -9,7 +10,6 @@ import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.gui.clickgui.component.IComponentDescription;
 import ez.nebula.client.impl.gui.clickgui.component.value.*;
 import ez.nebula.client.impl.gui.clickgui.component.value.color.ColorSettingComponent;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.io.SoundUtil;
 import ez.nebula.client.util.render.animation.Animation;
 import ez.nebula.client.util.render.animation.AnimationEasing;
@@ -75,7 +75,7 @@ public final class HUDElementPanel extends GUIComponent implements IGUIInputList
 
         if (element.isToggled())
         {
-            Render2D.roundedRectangle(x, y, width, getHeight(), 1.5f, HUDModule.INSTANCE.getPrimary());
+            Render2D.roundedRectangle(x, y, width, getHeight(), 1.5f, Theme.primary());
         }
         final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
         Fonts.POPPINS.drawStringShadow(element.getManifest().value(),

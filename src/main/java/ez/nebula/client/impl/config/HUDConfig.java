@@ -1,25 +1,24 @@
 package ez.nebula.client.impl.config;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import ez.nebula.client.Nebula;
 import ez.nebula.client.api.config.type.JSONConfig;
 import ez.nebula.client.api.manager.hud.HUDElement;
-import ez.nebula.client.api.manager.hud.HUDManager;
-import ez.nebula.client.impl.module.render.HUDModule;
-import ez.nebula.client.util.render.gui.Render2D;
+import ez.nebula.client.api.manager.hud.HUDElementManager;
 
 import java.io.File;
 
 /**
  * @author xgraza
- * @since 3/23/26
+ * @since 9/6/26
  */
 public final class HUDConfig extends JSONConfig<JsonObject>
 {
-    private final HUDManager manager;
+    private final HUDElementManager manager;
 
-    public HUDConfig(final HUDManager manager)
+    private boolean loaded;
+
+    public HUDConfig(final HUDElementManager manager)
     {
         this.manager = manager;
     }
@@ -28,46 +27,46 @@ public final class HUDConfig extends JSONConfig<JsonObject>
     public JsonObject writeJSON()
     {
         final JsonObject object = new JsonObject();
-        if (Render2D.RESOLUTION != null)
+        object.addProperty("height", manager.prevHeight);
+        object.addProperty("width", manager.prevWidth);
+        object.addProperty("scale", manager.prevScale);
+        for (final HUDElement element : manager.getAll())
         {
-            object.addProperty("savedWidth", Render2D.RESOLUTION.getScaledWidth());
-            object.addProperty("savedHeight", Render2D.RESOLUTION.getScaledHeight());
-        }
-        for (final HUDElement hudElement : manager.getAll())
-        {
-            object.add(hudElement.getManifest().name(), hudElement.toJSON());
+            object.add(element.getManifest().value(), element.toJSON());
         }
         return object;
     }
 
     @Override
-    public void readJSON(JsonObject json)
+    public void readJSON(final JsonObject json)
     {
-        if (json.has("savedWidth"))
+        if (json.has("height") && json.has("width") && json.has("scale"))
         {
-            HUDModule.INSTANCE.prevWidth = json.get("savedWidth").getAsInt();
+            manager.prevHeight = json.get("height").getAsDouble();
+            manager.prevWidth = json.get("width").getAsDouble();
+            manager.prevScale = json.get("scale").getAsInt();
         }
-        if (json.has("savedHeight"))
+
+        for (final HUDElement element : manager.getAll())
         {
-            HUDModule.INSTANCE.prevHeight = json.get("savedHeight").getAsInt();
-        }
-        for (final HUDElement hudElement : manager.getAll())
-        {
-            if (!json.has(hudElement.getManifest().name()))
+            if (!json.has(element.getManifest().value()))
             {
                 continue;
             }
-            final JsonElement jsonElement = json.get(hudElement.getManifest().name());
-            if (jsonElement != null && jsonElement.isJsonObject())
-            {
-                hudElement.fromJSON(jsonElement);
-            }
+            element.fromJSON(json.get(element.getManifest().value()));
         }
+
+        loaded = true;
     }
 
     @Override
     public File getLocation()
     {
-        return new File(Nebula.NEBULA_ROOT, "hud_elements.json");
+        return new File(Nebula.NEBULA_ROOT, "hud.json");
+    }
+
+    public boolean isLoaded()
+    {
+        return loaded;
     }
 }

@@ -1,28 +1,29 @@
 package ez.nebula.client.impl.hud;
 
-import ez.nebula.client.BuildConfig;
 import ez.nebula.client.Nebula;
-import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
-import ez.nebula.client.impl.module.render.HUDModule;
-import ez.nebula.client.util.render.font.Fonts;
-import net.minecraft.client.gui.ScaledResolution;
+import ez.nebula.client.api.manager.hud.type.TextHUDElement;
+import ez.nebula.client.api.manager.theme.Theme;
 
 /**
  * @author xgraza
- * @since 3/23/26
+ * @since 9/6/26
  */
-@HUDManifest(name = "Watermark",
-        description = "Renders the client watermark",
-        x = 2.0, y = 2.0)
-public final class WatermarkHUDElement extends HUDElement
+@HUDManifest(value = "Watermark",
+        description = "Displays the client watermark",
+        defaultX = 2,
+        defaultY = 2)
+public final class WatermarkHUDElement extends TextHUDElement
 {
     @Override
-    public void render(final ScaledResolution res)
+    public String text()
     {
-        final String text = BuildConfig.NAME + " " + Nebula.VERSION;
-        setWidth(Fonts.POPPINS.getStringWidth(text) + (getPadding() * 2.0));
-        setHeight(Fonts.POPPINS.getFontHeight() + (getPadding() * 2.0));
-        Fonts.POPPINS.drawStringShadow(text, x, y, HUDModule.INSTANCE.getBaseColor(10));
+        return "Nebula " + Nebula.VERSION;
+    }
+
+    @Override
+    public int textColor()
+    {
+        return Theme.special(10);
     }
 }

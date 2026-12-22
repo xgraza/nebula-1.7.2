@@ -9,12 +9,11 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
 import ez.nebula.client.api.manager.module.type.InteractionModule;
-import ez.nebula.client.api.setting.ColorSetting;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.api.setting.block.BlockSetting;
 import ez.nebula.client.impl.module.player.FreecamModule;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.math.MathUtil;
 import ez.nebula.client.util.minecraft.player.InventoryUtil;
 import ez.nebula.client.util.minecraft.player.PlayerUtil;
@@ -86,12 +85,11 @@ public final class AutoTrapModule extends InteractionModule
         {
             return;
         }
-        final ColorSetting color = HUDModule.INSTANCE.primaryColorSetting;
         for (final BlockPos pos : placementList)
         {
             final AxisAlignedBB bb = new AxisAlignedBB(pos);
-            Render3D.filledAABB(bb, QuadMask.ALL_FACES, color.getValueInt(80));
-            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, color.getValueInt());
+            Render3D.filledAABB(bb, QuadMask.ALL_FACES, Theme.primary(80));
+            Render3D.outlinedAABB(bb, 1.5f, QuadMask.ALL_FACES, Theme.primary());
         }
     };
 

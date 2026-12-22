@@ -1,14 +1,16 @@
 package net.minecraft.client.renderer;
 
 import com.google.gson.JsonSyntaxException;
+import ez.nebula.client.Nebula;
 import ez.nebula.client.api.listener.EventBus;
 import ez.nebula.client.api.listener.event.player.EventRaytrace;
 import ez.nebula.client.api.listener.event.render.*;
 import ez.nebula.client.impl.module.player.InteractModule;
 import ez.nebula.client.impl.module.render.FullbrightModule;
 import ez.nebula.client.impl.module.render.NoRenderModule;
-import ez.nebula.client.impl.module.render.UnfocusedCPUModule;
+import ez.nebula.client.impl.module.render.ShadersModule;
 import ez.nebula.client.util.render.gui.ProjectionUtil;
+import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.world.EntityCulling;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -1518,6 +1520,11 @@ public class EntityRenderer implements IResourceManagerReloadListener
                 {
                     mc.mcProfiler.startSection("screenDraw");
                     this.mc.currentScreen.drawScreen(var161, var181, par1);
+                    // still render toasts over the gui
+                    if (mc.theWorld == null)
+                    {
+                        Nebula.TOASTS.renderToasts(Render2D.RESOLUTION);
+                    }
                     mc.mcProfiler.endSection();
                 } catch (Throwable var131)
                 {
@@ -1577,13 +1584,6 @@ public class EntityRenderer implements IResourceManagerReloadListener
 
     public void renderWorld(float par1, long par2)
     {
-        if (!Display.isActive()
-                && UnfocusedCPUModule.INSTANCE.isToggled()
-                && UnfocusedCPUModule.INSTANCE.stopRenderSetting.getValue())
-        {
-            return;
-        }
-
         boolean isShaders = Config.isShaders();
 
         if (isShaders)
@@ -1982,6 +1982,16 @@ public class EntityRenderer implements IResourceManagerReloadListener
                 } else
                 {
                     this.renderHand(par1, var13);
+                }
+
+                if (ShadersModule.INSTANCE.isToggled() && ShadersModule.INSTANCE.heldItemsSetting.getValue())
+                {
+                    int finalVar1 = var13;
+                    ShadersModule.INSTANCE.renderShader(() ->
+                    {
+                        setupCameraTransform(partialTicks, 0);
+                        this.renderHand(partialTicks, finalVar1);
+                    });
                 }
             }
 

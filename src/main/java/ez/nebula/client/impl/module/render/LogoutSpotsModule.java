@@ -8,7 +8,7 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
-import ez.nebula.client.api.setting.ColorSetting;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.util.render.gui.Render2D;
@@ -58,7 +58,6 @@ public final class LogoutSpotsModule extends Module
             return;
         }
         MC.mcProfiler.startSection("logoutSpots");
-        final ColorSetting cs = (ColorSetting) HUDModule.INSTANCE.primaryColorSetting;
         for (final String username : logoutSpotMap.keySet())
         {
             final LogoutSpot spot = logoutSpotMap.get(username);
@@ -68,8 +67,8 @@ public final class LogoutSpotsModule extends Module
             }
 
             final AxisAlignedBB bb = spot.bb;
-            Render3D.outlinedAABB(bb, lineWidthSetting.getValue(), QuadMask.ALL_FACES, cs.getValueInt());
-            Render3D.filledAABB(bb, QuadMask.ALL_FACES, cs.getValueInt(120));
+            Render3D.outlinedAABB(bb, lineWidthSetting.getValue(), QuadMask.ALL_FACES, Theme.primary());
+            Render3D.filledAABB(bb, QuadMask.ALL_FACES, Theme.primary(120));
 
             double x = (bb.minX + bb.maxX) / 2.0;
             double y = bb.maxY + 0.2;

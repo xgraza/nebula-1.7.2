@@ -1,6 +1,6 @@
 package net.minecraft.client.renderer.entity;
 
-import ez.nebula.client.impl.module.render.NameProtectModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.impl.module.render.NametagsModule;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;

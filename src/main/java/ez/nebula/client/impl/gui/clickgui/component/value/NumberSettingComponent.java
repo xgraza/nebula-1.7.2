@@ -1,9 +1,9 @@
 package ez.nebula.client.impl.gui.clickgui.component.value;
 
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.impl.gui.clickgui.component.ComponentWithSetting;
 import ez.nebula.client.impl.gui.clickgui.component.IComponentDescription;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.io.SoundUtil;
 import ez.nebula.client.util.math.MathUtil;
 import ez.nebula.client.util.render.font.Fonts;
@@ -95,7 +95,7 @@ public class NumberSettingComponent extends GUIComponent implements IGUIInputLis
         {
             renderWidth = barWidth;
         }
-        Render2D.roundedRectangle(x, y, renderWidth, height, 3.5f, HUDModule.INSTANCE.getPrimary());
+        Render2D.roundedRectangle(x, y, renderWidth, height, 3.5f, Theme.primary());
     }
 
     @Override

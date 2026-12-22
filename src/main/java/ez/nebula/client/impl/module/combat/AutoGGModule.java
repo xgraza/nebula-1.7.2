@@ -1,6 +1,7 @@
 package ez.nebula.client.impl.module.combat;
 
 import com.google.common.collect.Lists;
+import ez.nebula.client.BuildConfig;
 import ez.nebula.client.Nebula;
 import ez.nebula.client.api.listener.EventListener;
 import ez.nebula.client.api.listener.Subscribe;
@@ -47,6 +48,12 @@ public final class AutoGGModule extends Module
 
     static
     {
+        // epearl moment
+        if (BuildConfig.BRANCH.equalsIgnoreCase("web") || BuildConfig.HASH.equalsIgnoreCase("web"))
+        {
+            DEFAULT_AUTO_GG.add("GG, " + PLAYER_KEY + "! I have to thank web.alfheim.pw!");
+        }
+
         if (!AUTO_GG_FILE.exists())
         {
             try

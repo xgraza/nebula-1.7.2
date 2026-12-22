@@ -18,12 +18,11 @@ import ez.nebula.client.api.manager.module.trait.ModuleInstance;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
 import ez.nebula.client.api.manager.module.type.InteractionModule;
 import ez.nebula.client.api.manager.module.type.RotationPriority;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.BindSetting;
-import ez.nebula.client.api.setting.ColorSetting;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.ModuleRotationPriorities;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.math.AngleUtil;
 import ez.nebula.client.util.math.Timer;
 import ez.nebula.client.util.minecraft.player.*;
@@ -250,9 +249,8 @@ public final class ScaffoldModule extends InteractionModule
         MC.mcProfiler.startSection("scaffold");
 
         final AxisAlignedBB aabb = new AxisAlignedBB(blockData.getPos());
-        final ColorSetting cs = HUDModule.INSTANCE.primaryColorSetting;
-        Render3D.filledAABB(aabb, QuadMask.mask(blockData.getFacing()), cs.getValueInt(120));
-        Render3D.outlinedAABB(aabb, 1.5f, QuadMask.mask(blockData.getFacing()), cs.getValueInt());
+        Render3D.filledAABB(aabb, QuadMask.mask(blockData.getFacing()), Theme.primary(120));
+        Render3D.outlinedAABB(aabb, 1.5f, QuadMask.mask(blockData.getFacing()), Theme.primary());
         MC.mcProfiler.endSection();
     };
 

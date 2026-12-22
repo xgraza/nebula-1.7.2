@@ -16,7 +16,7 @@ import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.ModuleRotationPriorities;
 import ez.nebula.client.impl.module.player.AutoEatModule;
 import ez.nebula.client.impl.module.player.FreecamModule;
-import ez.nebula.client.impl.module.render.NameProtectModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.util.minecraft.network.PacketUtil;
 import ez.nebula.client.util.minecraft.player.InventoryUtil;
 import ez.nebula.client.util.minecraft.player.PlayerUtil;

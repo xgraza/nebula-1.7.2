@@ -1,7 +1,7 @@
 package ez.nebula.client.impl.gui.hud2;
 
 import ez.nebula.client.Nebula;
-import ez.nebula.client.api.manager.hud2.HUDElement;
+import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.util.render.font.AWTFontRenderer;
 import ez.nebula.client.util.render.font.Fonts;
 import ez.nebula.client.util.render.gui.Render2D;
@@ -41,7 +41,7 @@ public final class HUDEditorScreen extends GuiScreen
 
         AWTFontRenderer.DYNAMIC_FONT_RESIZING = false;
 
-        for (final HUDElement element : Nebula.HUD_NEW.getAll())
+        for (final HUDElement element : Nebula.HUD.getAll())
         {
             // what a block of code!
             final int color = (element.isMouseIn(mouseX, mouseY) ?
@@ -70,7 +70,7 @@ public final class HUDEditorScreen extends GuiScreen
     {
         mouseX /= (int) Render2D.getGUIScaleFactor();
         mouseY /= (int) Render2D.getGUIScaleFactor();
-        for (final HUDElement element : Nebula.HUD_NEW.getAll())
+        for (final HUDElement element : Nebula.HUD.getAll())
         {
             element.mouseClicked(mouseX, mouseY, mouseButton);
             if (element.isDragging())
@@ -114,7 +114,7 @@ public final class HUDEditorScreen extends GuiScreen
             return;
         }
 
-        for (final HUDElement element : Nebula.HUD_NEW.getAll())
+        for (final HUDElement element : Nebula.HUD.getAll())
         {
             if (renderElement.equals(element))
             {
@@ -142,7 +142,7 @@ public final class HUDEditorScreen extends GuiScreen
         double elementW = renderElement.getWidth();
         double elementH = renderElement.getHeight();
 
-        for (final HUDElement element : Nebula.HUD_NEW.getAll())
+        for (final HUDElement element : Nebula.HUD.getAll())
         {
             if (renderElement.equals(element))
             {

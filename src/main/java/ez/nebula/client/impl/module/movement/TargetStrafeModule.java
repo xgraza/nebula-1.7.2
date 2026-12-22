@@ -9,10 +9,10 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.impl.module.combat.KillAuraModule;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.minecraft.player.MoveUtil;
 import ez.nebula.client.util.render.RenderUtil;
 import net.minecraft.client.renderer.OpenGlHelper;
@@ -80,7 +80,7 @@ public final class TargetStrafeModule extends Module
         glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
         glLineWidth(2.5f);
 
-        RenderUtil.setGLColor(HUDModule.INSTANCE.getBaseColor(10));
+        RenderUtil.setGLColor(Theme.special(10));
 
         final double x = target.prevPosX + (target.posX - target.prevPosX) * event.getPartialTicks();
         final double y = target.prevPosY + (target.posY - target.prevPosY) * event.getPartialTicks();

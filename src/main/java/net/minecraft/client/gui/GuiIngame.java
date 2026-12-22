@@ -8,6 +8,7 @@ import ez.nebula.client.Nebula;
 import ez.nebula.client.api.listener.EventBus;
 import ez.nebula.client.api.listener.event.render.EventRender2D;
 import ez.nebula.client.api.listener.event.render.EventRenderWaterEffects;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.impl.module.render.*;
 import ez.nebula.client.util.minecraft.player.PlayerUtil;
 import ez.nebula.client.util.render.HeadDownloader;

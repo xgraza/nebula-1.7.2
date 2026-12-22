@@ -1,8 +1,8 @@
-package ez.nebula.client.impl.hud2;
+package ez.nebula.client.impl.hud;
 
 import ez.nebula.client.Nebula;
-import ez.nebula.client.api.manager.hud2.HUDElement;
-import ez.nebula.client.api.manager.hud2.trait.HUDManifest;
+import ez.nebula.client.api.manager.hud.HUDElement;
+import ez.nebula.client.api.manager.hud.trait.HUDManifest;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.util.render.gui.Render2D;
 import net.minecraft.client.gui.ScaledResolution;

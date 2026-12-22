@@ -1,4 +1,4 @@
-package ez.nebula.client.impl.module.render;
+package ez.nebula.client.impl.module.player;
 
 import ez.nebula.client.Nebula;
 import ez.nebula.client.api.manager.module.Module;
@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  */
 @ModuleManifest(name = "NameProtect",
         description = "If to protect usernames from being shown",
-        category = ModuleCategory.RENDER)
+        category = ModuleCategory.PLAYER)
 public final class NameProtectModule extends Module
 {
     @ModuleInstance

@@ -1,7 +1,7 @@
-package ez.nebula.client.impl.hud2;
+package ez.nebula.client.impl.hud;
 
-import ez.nebula.client.api.manager.hud2.trait.HUDManifest;
-import ez.nebula.client.api.manager.hud2.type.TextHUDElement;
+import ez.nebula.client.api.manager.hud.trait.HUDManifest;
+import ez.nebula.client.api.manager.hud.type.TextHUDElement;
 
 /**
  * @author xgraza

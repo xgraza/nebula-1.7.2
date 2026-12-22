@@ -7,7 +7,7 @@ package net.minecraft.client.gui;
 import com.google.common.collect.Lists;
 import ez.nebula.client.Nebula;
 import ez.nebula.client.impl.module.render.ChatModifierModule;
-import ez.nebula.client.impl.module.render.NameProtectModule;
+import ez.nebula.client.impl.module.player.NameProtectModule;
 import ez.nebula.client.util.render.HeadDownloader;
 import ez.nebula.client.util.render.gui.Render2D;
 import net.minecraft.client.Minecraft;

@@ -7,6 +7,7 @@ import ez.nebula.client.api.listener.event.render.EventRender3D;
 import ez.nebula.client.api.manager.module.Module;
 import ez.nebula.client.api.manager.module.trait.ModuleCategory;
 import ez.nebula.client.api.manager.module.trait.ModuleManifest;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.util.render.RenderUtil;
@@ -72,7 +73,7 @@ public final class TrajectoriesModule extends Module
         glHint(GL_LINE_SMOOTH_HINT, GL_NICEST);
         glLineWidth(lineWidthSetting.getValue());
 
-        RenderUtil.setGLColor(HUDModule.INSTANCE.getBaseColor(0));
+        RenderUtil.setGLColor(Theme.special(0));
 
         if (renderTailSetting.getValue())
         {

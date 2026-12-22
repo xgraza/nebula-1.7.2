@@ -4,8 +4,8 @@ import ez.nebula.client.Nebula;
 import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
 import ez.nebula.client.api.manager.module.Module;
+import ez.nebula.client.api.manager.theme.Theme;
 import ez.nebula.client.api.setting.Setting;
-import ez.nebula.client.impl.module.render.HUDModule;
 import ez.nebula.client.util.render.animation.Animation;
 import ez.nebula.client.util.render.animation.AnimationEasing;
 import ez.nebula.client.util.render.font.Fonts;
@@ -20,14 +20,16 @@ import java.util.stream.Collectors;
 
 /**
  * @author xgraza
- * @since 5/16/26
- * Warning! Shit code!
+ * @since 12/20/26
  */
-@HUDManifest(name = "Arraylist",
-        description = "Shows a cascading list of all enabled & shown modules",
-        width = 50, height = 50)
+@HUDManifest(value = "Arraylist",
+        description = "Shows all shown toggled modules",
+        defaultHeight = 50,
+        defaultWidth = 50)
 public final class ArraylistHUDElement extends HUDElement
 {
+    private static final double PADDING = 1.0;
+
     private final Setting<Boolean> showMetadataSetting = builder("Show Metadata", true)
             .setDescription("If to show module metadata")
             .build();
@@ -60,8 +62,8 @@ public final class ArraylistHUDElement extends HUDElement
         }
 
         final double originX = quadrant == Quadrant.TOP_RIGHT || quadrant == Quadrant.BOTTOM_RIGHT
-                ? getX() + getWidth() - (getPadding() * 2)
-                : getX() + getPadding();
+                ? getX() + getWidth() - (PADDING * 2)
+                : getX() + PADDING;
         double posY = quadrant == Quadrant.TOP_LEFT || quadrant == Quadrant.TOP_RIGHT
                 ? getY() - Fonts.POPPINS.getFontHeight()
                 : getY() + getHeight();
@@ -94,7 +96,7 @@ public final class ArraylistHUDElement extends HUDElement
                 posY -= Fonts.POPPINS.getFontHeight() * animationFactor;
             }
 
-            Fonts.POPPINS.drawStringShadow(display, posX, posY, HUDModule.INSTANCE.getBaseColor(i * 10));
+            Fonts.POPPINS.drawStringShadow(display, posX, posY, Theme.special(i * 10));
         }
     }
 
