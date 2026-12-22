@@ -9,8 +9,12 @@ import ez.nebula.client.util.render.font.Fonts;
 import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.gui.trait.GUIComponent;
 import ez.nebula.client.util.render.gui.trait.IGUIInputListener;
+import ez.nebula.client.util.text.FormattingUtil;
 
 import java.awt.Color;
+
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL11.glPopMatrix;
 
 /**
  * @author xgraza
@@ -79,14 +83,28 @@ public final class ColorSettingComponent extends GUIComponent implements IGUIInp
 
         final String name = String.format("#%02X%02X%02X",
                 color.getRed(), color.getGreen(), color.getBlue());
-        final double boxWidth = Fonts.POPPINS_SMALL.getStringWidth(name) + (PADDING * 4);
-        final double boxHeight = Fonts.POPPINS_SMALL.getFontHeight() + (PADDING * 2);
+        final double boxWidth = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getStringWidth(name) : Fonts.textWidth(name) * 0.5) + (PADDING * 4);
+        final double boxHeight = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getFontHeight() : Fonts.textHeight() * 0.5) + (PADDING * 2);
 
-        final double boxPosX = (x + width) - boxWidth - dimensions - (PADDING * 4);
-        final double boxPosY = y - (middle - ((boxHeight - (PADDING * 2)) / 2.0));
+        final double boxPosX = (x + width) - boxWidth - (PADDING * 4) - dimensions;
+        final double boxPosY = y + middle + PADDING;
 
-        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 3.5f, new Color(52, 52, 52).getRGB());
-        Fonts.POPPINS_SMALL.drawStringShadow(name, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 2.5f, new Color(52, 52, 52).getRGB());
+
+        if (Fonts.isCustomFont())
+        {
+            Fonts.POPPINS_SMALL.drawStringShadow(name, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        } else
+        {
+            glPushMatrix();
+
+            glTranslated(boxPosX + (PADDING * 2), boxPosY + PADDING, 0);
+            glScaled(0.5, 0.5, 0.5);
+
+            Fonts.shadow(name, 0, 0, -1);
+
+            glPopMatrix();
+        }
     }
 
     @Override

@@ -132,7 +132,7 @@ public final class Fonts
         return isCustomFont() ? Fonts.POPPINS.getFontHeight() : 7.5;
     }
 
-    private static boolean isCustomFont()
+    public static boolean isCustomFont()
     {
         return HUDModule.INSTANCE.customFontSetting.getValue();
     }

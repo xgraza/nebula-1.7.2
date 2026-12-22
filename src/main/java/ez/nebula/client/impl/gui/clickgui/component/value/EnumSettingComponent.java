@@ -14,6 +14,9 @@ import ez.nebula.client.util.text.FormattingUtil;
 
 import java.awt.Color;
 
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL11.glPopMatrix;
+
 /**
  * @author xgraza
  * @since 03/02/25
@@ -45,14 +48,28 @@ public final class EnumSettingComponent extends GUIComponent implements IGUIInpu
     private void drawEnumSelector(final double middlePoint)
     {
         final String name = FormattingUtil.formatEnum(setting.getValue());
-        final double boxWidth = Fonts.POPPINS_SMALL.getStringWidth(name) + (PADDING * 4);
-        final double boxHeight = Fonts.POPPINS_SMALL.getFontHeight() + (PADDING * 2);
+        final double boxWidth = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getStringWidth(name) : Fonts.textWidth(name) * 0.5) + (PADDING * 4);
+        final double boxHeight = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getFontHeight() : Fonts.textHeight() * 0.5) + (PADDING * 2);
 
         final double boxPosX = (x + width) - boxWidth - (PADDING * 2);
-        final double boxPosY = y - (middlePoint - ((boxHeight - (PADDING * 2)) / 2.0));
+        final double boxPosY = y + middlePoint + PADDING;
 
-        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 3.5f, BACKGROUND_COLOR);
-        Fonts.POPPINS_SMALL.drawStringShadow(name, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 2.5f, BACKGROUND_COLOR);
+
+        if (Fonts.isCustomFont())
+        {
+            Fonts.POPPINS_SMALL.drawStringShadow(name, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        } else
+        {
+            glPushMatrix();
+
+            glTranslated(boxPosX + (PADDING * 2), boxPosY + PADDING, 0);
+            glScaled(0.5, 0.5, 0.5);
+
+            Fonts.shadow(name, 0, 0, -1);
+
+            glPopMatrix();
+        }
     }
 
     @Override

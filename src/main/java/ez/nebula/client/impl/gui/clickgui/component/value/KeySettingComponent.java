@@ -13,6 +13,8 @@ import ez.nebula.client.util.render.gui.trait.IGUIInputListener;
 import java.awt.Color;
 
 import static ez.nebula.client.api.manager.key.Key.DEFAULT_UNBOUND_KEY;
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL11.glPopMatrix;
 
 /**
  * @author xgraza
@@ -48,14 +50,28 @@ public final class KeySettingComponent extends GUIComponent implements IGUIInput
     private void renderBindBox(final double middlePoint)
     {
         final String text = listeningForKey ? "Listening..." : key.toString();
-        final double boxWidth = Fonts.POPPINS_SMALL.getStringWidth(text) + (PADDING * 4);
-        final double boxHeight = Fonts.POPPINS_SMALL.getFontHeight() + (PADDING * 2);
+        final double boxWidth = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getStringWidth(text) : Fonts.textWidth(text) * 0.5) + (PADDING * 4);
+        final double boxHeight = (Fonts.isCustomFont() ? Fonts.POPPINS_SMALL.getFontHeight() : Fonts.textHeight() * 0.5) + (PADDING * 2);
 
         final double boxPosX = (x + width) - boxWidth - (PADDING * 2);
-        final double boxPosY = y - (middlePoint - ((boxHeight - (PADDING * 2)) / 2.0));
+        final double boxPosY = y + middlePoint + PADDING;
 
-        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 3.5f, KEY_BACKGROUND_COLOR);
-        Fonts.POPPINS_SMALL.drawStringShadow(text, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        Render2D.roundedRectangle(boxPosX, boxPosY, boxWidth, boxHeight, 2.5f, KEY_BACKGROUND_COLOR);
+
+        if (Fonts.isCustomFont())
+        {
+            Fonts.POPPINS_SMALL.drawStringShadow(text, boxPosX + (PADDING * 2), boxPosY + PADDING, -1);
+        } else
+        {
+            glPushMatrix();
+
+            glTranslated(boxPosX + (PADDING * 2), boxPosY + PADDING, 0);
+            glScaled(0.5, 0.5, 0.5);
+
+            Fonts.shadow(text, 0, 0, -1);
+
+            glPopMatrix();
+        }
     }
 
     @Override
