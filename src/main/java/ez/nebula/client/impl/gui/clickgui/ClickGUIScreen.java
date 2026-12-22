@@ -256,14 +256,14 @@ public final class ClickGUIScreen extends GuiScreen
         }
 
         double boxWidth = 0;
-        final List<String> wrappedTextList = Fonts.POPPINS.wrapText(description, 230, true);
+        final List<String> wrappedTextList = Fonts.wrapText(description, 230, true);
         if (wrappedTextList.isEmpty())
         {
             return;
         }
         for (final String line : wrappedTextList)
         {
-            final double lineWidth = Fonts.POPPINS.getStringWidth(line);
+            final double lineWidth = Fonts.textWidth(line);
             if (lineWidth >= boxWidth)
             {
                 boxWidth = lineWidth;
@@ -279,13 +279,13 @@ public final class ClickGUIScreen extends GuiScreen
         }
 
         double y = mouseY - 10;
-        Render2D.roundedRectangle(x, y, boxWidth + 8, 2 + (Fonts.POPPINS.getFontHeight() + 1) * wrappedTextList.size(), 5.5f, PANEL_HEADER_COLOR);
+        Render2D.roundedRectangle(x, y, boxWidth + 8, 2 + (Fonts.textHeight() + 1) * wrappedTextList.size(), 5.5f, PANEL_HEADER_COLOR);
 
         AWTFontRenderer.DYNAMIC_FONT_RESIZING = false;
         for (final String line : wrappedTextList)
         {
-            Fonts.POPPINS.drawStringShadow(line, x + 4, y + 1, -1);
-            y += Fonts.POPPINS.getFontHeight();
+            Fonts.shadow(line, x + 4, y + 1.5, -1);
+            y += Fonts.textHeight();
         }
         AWTFontRenderer.DYNAMIC_FONT_RESIZING = true;
     }

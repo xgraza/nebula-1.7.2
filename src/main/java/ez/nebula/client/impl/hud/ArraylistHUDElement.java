@@ -77,7 +77,7 @@ public final class ArraylistHUDElement extends HUDElement
             final String display = getModuleDisplay(module);
 
             final double animationFactor = moduleAnimationHashMap.get(module).getFactor();
-            final double textWidth = Fonts.POPPINS.getStringWidth(display);
+            final double textWidth = Fonts.textWidth(display);
 
             double posX;
             if (quadrant == Quadrant.TOP_LEFT || quadrant == Quadrant.BOTTOM_LEFT)
@@ -90,13 +90,13 @@ public final class ArraylistHUDElement extends HUDElement
 
             if (quadrant == Quadrant.TOP_LEFT || quadrant == Quadrant.TOP_RIGHT)
             {
-                posY += Fonts.POPPINS.getFontHeight() * animationFactor;
+                posY += Fonts.textHeight(true) * animationFactor;
             } else
             {
-                posY -= Fonts.POPPINS.getFontHeight() * animationFactor;
+                posY -= Fonts.textHeight(true) * animationFactor;
             }
 
-            Fonts.POPPINS.drawStringShadow(display, posX, posY, Theme.special(i * 10));
+            Fonts.shadow(display, posX, posY, Theme.special(i * 10));
         }
     }
 
@@ -108,7 +108,7 @@ public final class ArraylistHUDElement extends HUDElement
                         || moduleAnimationHashMap.get(module).getFactor() > 0.0)
                 .sorted(Comparator.comparingDouble((module) ->
                 {
-                    final double textWidth = Fonts.POPPINS.getStringWidth(getModuleDisplay(module));
+                    final double textWidth = Fonts.textWidth(getModuleDisplay(module));
                     return quadrant == Quadrant.BOTTOM_LEFT || quadrant == Quadrant.BOTTOM_RIGHT ? textWidth : -textWidth;
                 })).collect(Collectors.toList());
     }

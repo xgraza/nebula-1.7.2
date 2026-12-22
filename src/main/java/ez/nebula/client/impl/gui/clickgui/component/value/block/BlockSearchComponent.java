@@ -64,15 +64,15 @@ public class BlockSearchComponent extends GUIComponent implements IGUIInputListe
         }
 
         String renderedTextField = text.isEmpty() && !typing ? "Block name..." : text;
-        double middle = Fonts.getMiddlePoint(TEXTBOX_HEIGHT, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(renderedTextField, x + 2, y + middle, text.isEmpty() || !typing ? 0xFFAAAAAA : -1);
+        double middle = Fonts.getMiddlePoint(TEXTBOX_HEIGHT, Fonts.textHeight());
+        Fonts.shadow(renderedTextField, x + 2, y + middle, text.isEmpty() || !typing ? 0xFFAAAAAA : -1);
 
         if (typing && 100 < blinkTicks)
         {
             double cursorLength = 5.0;
             String value = cursor >= text.length() - 1 ? text : text.substring(0, cursor);
-            double textWidth = Fonts.POPPINS.getStringWidth(value);
-            double lineY = y + middle + Fonts.POPPINS.getFontHeight() - 1;
+            double textWidth = Fonts.textWidth(value);
+            double lineY = y + middle + Fonts.textHeight() - 1;
             Render2D.line(x + textWidth + 2, lineY, x + textWidth + 2 + cursorLength, lineY, 2.5f, 0xFFAAAAAA);
         }
 
@@ -80,7 +80,7 @@ public class BlockSearchComponent extends GUIComponent implements IGUIInputListe
         if (!searchResultList.isEmpty())
         {
             double posY = y + TEXTBOX_HEIGHT + PADDING;
-            middle = Fonts.getMiddlePoint(BLOCK_DISPLAY_HEIGHT, Fonts.POPPINS.getFontHeight());
+            middle = Fonts.getMiddlePoint(BLOCK_DISPLAY_HEIGHT, Fonts.textHeight());
             int i = 0;
             for (final BlockValue blockValue : searchResultList)
             {
@@ -96,7 +96,7 @@ public class BlockSearchComponent extends GUIComponent implements IGUIInputListe
                     Render2D.roundedRectangle(x, posY, width, BLOCK_DISPLAY_HEIGHT, 2.5f, BLOCK_DISPLAY_SELECTED_COLOR);
                 }
 
-                Fonts.POPPINS.drawStringShadow(itemStack.getDisplayName(), x + 2, posY + middle, -1);
+                Fonts.shadow(itemStack.getDisplayName(), x + 2, posY + middle, -1);
 
                 glPushMatrix();
                 {

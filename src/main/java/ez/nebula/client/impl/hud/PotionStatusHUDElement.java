@@ -35,7 +35,7 @@ public final class PotionStatusHUDElement extends HUDElement
     @Override
     public void render(final ScaledResolution res)
     {
-        double posY = getY() + getHeight() - (PADDING * 2);
+        double posY = getY() + getHeight() + (PADDING * 2);
         for (final PotionEffect effect : MC.thePlayer.getActivePotionEffects())
         {
             final String formatted = String.format("%s %s%s: %s",
@@ -43,17 +43,17 @@ public final class PotionStatusHUDElement extends HUDElement
                     FormattingUtil.formatRomanNumeral(effect.getAmplifier() + 1),
                     EnumChatFormatting.GRAY,
                     Potion.getDurationString(effect));
-            final double textWidth = Fonts.POPPINS.getStringWidth(formatted);
+            final double textWidth = Fonts.textWidth(formatted);
             if (textWidth > getWidth())
             {
                 setWidth(textWidth);
             }
 
-            posY -= Fonts.POPPINS.getFontHeight() + PADDING;
+            posY -= Fonts.textHeight(true) + PADDING;
             double posX = getX() + getWidth() - textWidth - (PADDING * 2);
 
             final Potion potion = Potion.potionTypes[effect.getPotionID()];
-            Fonts.POPPINS.drawStringShadow(formatted, posX, posY, potion.getLiquidColor());
+            Fonts.shadow(formatted, posX, posY, potion.getLiquidColor());
 
             if (potion.hasStatusIcon())
             {

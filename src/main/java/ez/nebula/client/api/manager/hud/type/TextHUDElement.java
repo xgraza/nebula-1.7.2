@@ -14,9 +14,9 @@ public abstract class TextHUDElement extends HUDElement
     public void render(final ScaledResolution res)
     {
         final String text = text();
-        setWidth(Fonts.POPPINS.getStringWidth(text));
-        setHeight(Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(text, x, y, textColor());
+        setWidth(Fonts.textWidth(text));
+        setHeight(Fonts.textHeight());
+        Fonts.shadow(text, x, y, textColor());
     }
 
     public abstract String text();

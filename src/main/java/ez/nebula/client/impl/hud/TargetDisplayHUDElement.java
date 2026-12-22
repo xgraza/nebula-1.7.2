@@ -3,7 +3,7 @@ package ez.nebula.client.impl.hud;
 import ez.nebula.client.api.manager.hud.HUDElement;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
 import ez.nebula.client.api.manager.theme.Theme;
-import ez.nebula.client.impl.gui.hud2.HUDEditorScreen;
+import ez.nebula.client.impl.gui.hud.HUDEditorScreen;
 import ez.nebula.client.impl.module.combat.AutoBedModule;
 import ez.nebula.client.impl.module.combat.KillAuraModule;
 import ez.nebula.client.impl.module.player.NameProtectModule;

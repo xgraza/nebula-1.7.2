@@ -78,10 +78,10 @@ public class NumberSettingComponent extends GUIComponent implements IGUIInputLis
 
     protected void drawText()
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
         final String value = String.format("%.2f", setting.getValue().doubleValue());
-        Fonts.POPPINS.drawStringShadow(value, x + width - Fonts.POPPINS.getStringWidth(value) - (PADDING * 2), y + middle, -1);
+        Fonts.shadow(value, x + width - Fonts.textWidth(value) - (PADDING * 2), y + middle, 0xAAAAAA);
     }
 
     protected void drawSlider()

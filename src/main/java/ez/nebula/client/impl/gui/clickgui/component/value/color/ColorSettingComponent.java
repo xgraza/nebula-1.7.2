@@ -66,8 +66,8 @@ public final class ColorSettingComponent extends GUIComponent implements IGUIInp
 
     private void drawMainBox()
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
 
         final Color color = setting.getValue();
         final double dimensions = height - (PADDING * 4);

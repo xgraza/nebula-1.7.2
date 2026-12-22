@@ -59,12 +59,12 @@ public class FontRenderer implements IResourceManagerReloadListener
     /**
      * Current X coordinate at which to draw the next character.
      */
-    private float posX;
+    private double posX;
 
     /**
      * Current Y coordinate at which to draw the next character.
      */
-    private float posY;
+    private double posY;
 
     /**
      * If true, strings should be rendered with Unicode fonts instead of the default.png font
@@ -307,13 +307,13 @@ public class FontRenderer implements IResourceManagerReloadListener
         float var6 = 7.99F;
         GL11.glBegin(GL11.GL_TRIANGLE_STRIP);
         GL11.glTexCoord2f(var3 / 128.0F, var4 / 128.0F);
-        GL11.glVertex3f(this.posX + var5, this.posY, 0.0F);
+        GL11.glVertex3d(this.posX + var5, this.posY, 0.0F);
         GL11.glTexCoord2f(var3 / 128.0F, (var4 + 7.99F) / 128.0F);
-        GL11.glVertex3f(this.posX - var5, this.posY + 7.99F, 0.0F);
+        GL11.glVertex3d(this.posX - var5, this.posY + 7.99F, 0.0F);
         GL11.glTexCoord2f((var3 + var6 - 1.0F) / 128.0F, var4 / 128.0F);
-        GL11.glVertex3f(this.posX + var6 - 1.0F + var5, this.posY, 0.0F);
+        GL11.glVertex3d(this.posX + var6 - 1.0F + var5, this.posY, 0.0F);
         GL11.glTexCoord2f((var3 + var6 - 1.0F) / 128.0F, (var4 + 7.99F) / 128.0F);
-        GL11.glVertex3f(this.posX + var6 - 1.0F - var5, this.posY + 7.99F, 0.0F);
+        GL11.glVertex3d(this.posX + var6 - 1.0F - var5, this.posY + 7.99F, 0.0F);
         GL11.glEnd();
         return this.charWidth[par1];
     }
@@ -352,30 +352,30 @@ public class FontRenderer implements IResourceManagerReloadListener
             int var4 = this.glyphWidth[par1] >>> 4;
             int var5 = this.glyphWidth[par1] & 15;
             var4 &= 15;
-            float var6 = (float) var4;
-            float var7 = (float) (var5 + 1);
-            float var8 = (float) (par1 % 16 * 16) + var6;
-            float var9 = (float) ((par1 & 255) / 16 * 16);
-            float var10 = var7 - var6 - 0.02F;
-            float var11 = par2 ? 1.0F : 0.0F;
+            double var6 = (float) var4;
+            double var7 = (float) (var5 + 1);
+            double var8 = (float) (par1 % 16 * 16) + var6;
+            double var9 = (float) ((par1 & 255) / 16 * 16);
+            double var10 = var7 - var6 - 0.02F;
+            double var11 = par2 ? 1.0F : 0.0F;
             GL11.glBegin(GL11.GL_TRIANGLE_STRIP);
-            GL11.glTexCoord2f(var8 / 256.0F, var9 / 256.0F);
-            GL11.glVertex3f(this.posX + var11, this.posY, 0.0F);
-            GL11.glTexCoord2f(var8 / 256.0F, (var9 + 15.98F) / 256.0F);
-            GL11.glVertex3f(this.posX - var11, this.posY + 7.99F, 0.0F);
-            GL11.glTexCoord2f((var8 + var10) / 256.0F, var9 / 256.0F);
-            GL11.glVertex3f(this.posX + var10 / 2.0F + var11, this.posY, 0.0F);
-            GL11.glTexCoord2f((var8 + var10) / 256.0F, (var9 + 15.98F) / 256.0F);
-            GL11.glVertex3f(this.posX + var10 / 2.0F - var11, this.posY + 7.99F, 0.0F);
+            GL11.glTexCoord2d(var8 / 256.0F, var9 / 256.0F);
+            GL11.glVertex3d(this.posX + var11, this.posY, 0.0F);
+            GL11.glTexCoord2d(var8 / 256.0F, (var9 + 15.98F) / 256.0F);
+            GL11.glVertex3d(this.posX - var11, this.posY + 7.99F, 0.0F);
+            GL11.glTexCoord2d((var8 + var10) / 256.0F, var9 / 256.0F);
+            GL11.glVertex3d(this.posX + var10 / 2.0F + var11, this.posY, 0.0F);
+            GL11.glTexCoord2d((var8 + var10) / 256.0F, (var9 + 15.98F) / 256.0F);
+            GL11.glVertex3d(this.posX + var10 / 2.0F - var11, this.posY + 7.99F, 0.0F);
             GL11.glEnd();
-            return (var7 - var6) / 2.0F + 1.0F;
+            return (float) ((var7 - var6) / 2.0F + 1.0F);
         }
     }
 
     /**
      * Draws the specified string with a shadow.
      */
-    public int drawStringWithShadow(String par1Str, int par2, int par3, int par4)
+    public int drawStringWithShadow(String par1Str, double par2, double par3, int par4)
     {
         return this.drawString(par1Str, par2, par3, par4, true);
     }
@@ -383,7 +383,7 @@ public class FontRenderer implements IResourceManagerReloadListener
     /**
      * Draws the specified string.
      */
-    public int drawString(String par1Str, int par2, int par3, int par4)
+    public int drawString(String par1Str, double par2, double par3, int par4)
     {
         return !this.enabled ? 0 : this.drawString(par1Str, par2, par3, par4, false);
     }
@@ -391,7 +391,7 @@ public class FontRenderer implements IResourceManagerReloadListener
     /**
      * Draws the specified string. Args: string, x, y, color, dropShadow
      */
-    public int drawString(String par1Str, int par2, int par3, int par4, boolean par5)
+    public int drawString(String string, double x, double y, int color, boolean dropShadow)
     {
         this.enableAlpha();
 
@@ -404,13 +404,13 @@ public class FontRenderer implements IResourceManagerReloadListener
         this.resetStyles();
         int var6;
 
-        if (par5)
+        if (dropShadow)
         {
-            var6 = this.renderString(par1Str, par2 + 1, par3 + 1, par4, true);
-            var6 = Math.max(var6, this.renderString(par1Str, par2, par3, par4, false));
+            var6 = this.renderString(string, x + 1, y + 1, color, true);
+            var6 = Math.max(var6, this.renderString(string, x, y, color, false));
         } else
         {
-            var6 = this.renderString(par1Str, par2, par3, par4, false);
+            var6 = this.renderString(string, x, y, color, false);
         }
 
         return var6;
@@ -536,7 +536,7 @@ public class FontRenderer implements IResourceManagerReloadListener
                     var5 = var6;
                 }
 
-                float var11 = var5 != -1 && !this.unicodeFlag ? this.offsetBold : 0.5F;
+                double var11 = var5 != -1 && !this.unicodeFlag ? this.offsetBold : 0.5;
                 boolean var7 = (var4 == 0 || var5 == -1 || this.unicodeFlag) && par2;
 
                 if (var7)
@@ -631,7 +631,7 @@ public class FontRenderer implements IResourceManagerReloadListener
     /**
      * Render single line string by setting GL color, current (posX,posY), and calling renderStringAtPos()
      */
-    private int renderString(String par1Str, int par2, int par3, int par4, boolean par5)
+    private int renderString(String par1Str, double par2, double par3, int par4, boolean par5)
     {
         if (par1Str == null)
         {
@@ -658,8 +658,8 @@ public class FontRenderer implements IResourceManagerReloadListener
             this.green = (float) (par4 & 255) / 255.0F;
             this.alpha = (float) (par4 >> 24 & 255) / 255.0F;
             this.setColor(this.red, this.blue, this.green, this.alpha);
-            this.posX = (float) par2;
-            this.posY = (float) par3;
+            this.posX = par2;
+            this.posY = par3;
             this.renderStringAtPos(par1Str, par5);
             return (int) this.posX;
         }

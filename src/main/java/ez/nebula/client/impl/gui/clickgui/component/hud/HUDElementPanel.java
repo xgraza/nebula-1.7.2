@@ -77,8 +77,8 @@ public final class HUDElementPanel extends GUIComponent implements IGUIInputList
         {
             Render2D.roundedRectangle(x, y, width, getHeight(), 1.5f, Theme.primary());
         }
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(element.getManifest().value(),
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(element.getManifest().value(),
                 x + (PADDING * 4) + (2.5 * hoverAnimation.getEasedFactor()),
                 y + middle,
                 -1);

@@ -153,7 +153,7 @@ public class CategoryPanel extends GUIComponent implements IGUIInputListener
 //            Fonts.TYPEFACE.drawStringShadow(String.valueOf(icon), x + PADDING, y + 5, 0xAAAAAA);
 //            iconWidth = Fonts.TYPEFACE.getStringWidth(String.valueOf(icon)) + (PADDING);
 //        }
-        Fonts.POPPINS.drawStringShadow(name, x + (PADDING * 2), y + 2, -1);
+        Fonts.shadow(name, x + (PADDING * 2), y + Fonts.getMiddlePoint(height, Fonts.textHeight()), -1);
     }
 
     @Override

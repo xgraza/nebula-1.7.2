@@ -13,7 +13,7 @@ import ez.nebula.client.api.setting.ColorSetting;
 import ez.nebula.client.api.setting.EnumSetting;
 import ez.nebula.client.api.setting.NumberSetting;
 import ez.nebula.client.api.setting.Setting;
-import ez.nebula.client.impl.gui.hud2.HUDEditorScreen;
+import ez.nebula.client.impl.gui.hud.HUDEditorScreen;
 import ez.nebula.client.util.render.font.AWTFontRenderer;
 import ez.nebula.client.util.render.gui.Render2D;
 import net.minecraft.client.gui.GuiChat;
@@ -55,6 +55,9 @@ public final class HUDModule extends Module
             .setScale(0.5)
             .setDescription("The speed at which the rainbow should go")
             .setVisibility((value) -> colorModeSetting.getValue() == ColorMode.RAINBOW)
+            .build();
+    public final Setting<Boolean> customFontSetting = builder("Custom Font", true)
+            .setDescription("If to use the custom font")
             .build();
     private final Setting<Boolean> showGUISetting = builder("Open HUD Editor...", false)
             .setDescription("Click this to open the HUD editor")

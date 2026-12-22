@@ -8,7 +8,7 @@ import ez.nebula.client.api.Togglable;
 import ez.nebula.client.api.manager.hud.trait.HUDManifest;
 import ez.nebula.client.api.setting.Setting;
 import ez.nebula.client.api.setting.SettingProvider;
-import ez.nebula.client.impl.gui.hud2.HUDEditorScreen;
+import ez.nebula.client.impl.gui.hud.HUDEditorScreen;
 import ez.nebula.client.util.io.IJSONSerializable;
 import ez.nebula.client.util.render.gui.Render2D;
 import ez.nebula.client.util.render.gui.trait.Element;

@@ -94,7 +94,7 @@ public final class AWTFontRenderer
 
         glPushMatrix();
 
-        glDisable(GL_LIGHTING);
+        //glDisable(GL_LIGHTING);
         glEnable(GL_BLEND);
         OpenGlHelper.glBlendFunc(770, 771, 1, 0);
 

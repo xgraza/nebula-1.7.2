@@ -94,8 +94,8 @@ public final class ModuleComponent extends GUIComponent implements IGUIInputList
 
         Render2D.roundedRectangle(x, y, width, getHeight(), 1.5f,
                 module.isToggled() ? Theme.primary() : PANEL_BACKGROUND_COLOR);
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(module.getManifest().name(),
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(module.getManifest().name(),
                 x + (PADDING * 4) + (2.5 * hoverAnimation.getEasedFactor()),
                 y + middle,
                 -1);

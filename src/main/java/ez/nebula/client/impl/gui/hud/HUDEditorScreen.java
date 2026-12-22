@@ -1,4 +1,4 @@
-package ez.nebula.client.impl.gui.hud2;
+package ez.nebula.client.impl.gui.hud;
 
 import ez.nebula.client.Nebula;
 import ez.nebula.client.api.manager.hud.HUDElement;
@@ -50,7 +50,7 @@ public final class HUDEditorScreen extends GuiScreen
             Render2D.roundedRectangle(element.getX(), element.getY(), element.getWidth(), element.getHeight(), RADIUS, color);
             if (element.isDragging())
             {
-                Fonts.POPPINS.drawStringShadow(String.format("X: %s, Y: %s", (int) element.getX(), (int) element.getY()),
+                Fonts.shadow(String.format("X: %s, Y: %s", (int) element.getX(), (int) element.getY()),
                         element.getX(), element.getY() + element.getHeight() + 1, -1);
             }
             element.render(mouseX, mouseY);

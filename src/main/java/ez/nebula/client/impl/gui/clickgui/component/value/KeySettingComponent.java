@@ -40,8 +40,8 @@ public final class KeySettingComponent extends GUIComponent implements IGUIInput
     @Override
     public void render(int mouseX, int mouseY, float partialTicks)
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(name, x + (PADDING * 2), y + middle, -1);
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(name, x + (PADDING * 2), y + middle, -1);
         renderBindBox(middle);
     }
 

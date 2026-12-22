@@ -54,19 +54,19 @@ public class StringSettingComponent extends GUIComponent implements IGUIInputLis
 
     protected void drawName()
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
         final String value = "...";
-        Fonts.POPPINS.drawStringShadow(value, x + width - Fonts.POPPINS.getStringWidth(value) - (PADDING * 4), y + middle, -1);
+        Fonts.shadow(value, x + width - Fonts.textWidth(value) - (PADDING * 4), y + middle, -1);
     }
 
     protected void drawValue()
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
         String value = setting.getValue();
 
         double textX = x + (PADDING * 2);
-        Fonts.POPPINS.drawStringShadow(value, textX, y + middle, -1);
+        Fonts.shadow(value, textX, y + middle, -1);
 
         if (!typing)
         {

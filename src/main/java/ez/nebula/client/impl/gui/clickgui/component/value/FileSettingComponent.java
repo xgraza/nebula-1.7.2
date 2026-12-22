@@ -43,8 +43,8 @@ public final class FileSettingComponent extends GUIComponent implements IGUIInpu
     @Override
     public void render(int mouseX, int mouseY, float partialTicks)
     {
-        final double middle = Fonts.getMiddlePoint(height, Fonts.POPPINS.getFontHeight());
-        Fonts.POPPINS.drawStringShadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
+        final double middle = Fonts.getMiddlePoint(height, Fonts.textHeight());
+        Fonts.shadow(setting.getName(), x + (PADDING * 2), y + middle, -1);
         drawFile(middle);
     }
 

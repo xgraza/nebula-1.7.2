@@ -33,7 +33,7 @@ public final class HUDElementCategoryPanel extends CategoryPanel
         super.drawHeaderText();
 
         final String componentSizeText = String.valueOf(childrenComponentList.size());
-        final double textWidth = Fonts.POPPINS.getStringWidth(componentSizeText);
-        Fonts.POPPINS.drawStringShadow(componentSizeText, x + width - (PADDING * 2) - textWidth, y + 2, 0xAAAAAA);
+        final double textWidth = Fonts.textWidth(componentSizeText);
+        Fonts.shadow(componentSizeText, x + width - (PADDING * 2) - textWidth, y + Fonts.getMiddlePoint(height, Fonts.textHeight()), 0xAAAAAA);
     }
 }
